@@ -1,0 +1,132 @@
+---
+import traj from '../data_trajectory.json';
+// Real output of the ES-EKF in github.com/NekSfyris/ESEKF_IMU_GNSS_Lidar (dataset pt3, sensor dropout),
+// re-run on 2026-11-29. Ground truth is ink, the filter's estimate is tangerine.
+// The route sits top-left on the sheet so the notebook card can rest bottom-right without covering it.
+const K = 0.7, OX = 4, OY = -14;
+const T = (x: number, y: number) => [+(OX + x * K).toFixed(1), +(OY + y * K).toFixed(1)];
+const [dx, dy] = T(...(traj.dropStart as [number, number]));
+const [wx, wy] = T(...(traj.worst as [number, number]));
+const [sx, sy] = T(...(traj.start as [number, number]));
+const fixes = traj.fixes.map((f) => { const [x, y] = T(f.x, f.y); return { t: f.t, x, y }; });
+---
+<figure class="map" aria-labelledby="map-cap">
+  <div class="map__sheet">
+    <canvas class="map__land" width="640" height="560" aria-hidden="true"></canvas>
+    <svg class="map__route" viewBox="0 0 640 560" role="img" aria-label="Map of a vehicle's ground-truth path and the Kalman filter's estimate, which drifts after GNSS and lidar drop out at 41.2 seconds">
+      <g transform={`translate(${OX} ${OY}) scale(${K})`}>
+        <path class="route route--gt" d={traj.gt} pathLength="1" vector-effect="non-scaling-stroke" />
+        <path class="route route--est" d={traj.est} pathLength="1" vector-effect="non-scaling-stroke" />
+      </g>
+      <g class="pins">
+        <g class="pin" style="--i:0" transform={`translate(${sx} ${sy})`}>
+          <rect class="pin__sq" x="-6" y="-6" width="12" height="12" />
+        </g>
+        {fixes.map((f, i) => (
+          <g class="pin" style={`--i:${i + 1}`} transform={`translate(${f.x} ${f.y})`}>
+            <circle class="pin__disc" r="6.5" />
+            <g class="tag" transform="translate(12 -11)">
+              <rect width="96" height="22" rx="3" />
+              <text x="8" y="15">GNSS {f.t.toFixed(1)} s</text>
+            </g>
+          </g>
+        ))}
+        <g class="pin pin--open" style="--i:5" transform={`translate(${dx} ${dy})`}>
+          <path class="pin__tri" d="M0 -9 L8 6 L-8 6 Z" />
+          <g class="tag tag--open" transform="translate(-126 -12)">
+            <rect width="114" height="22" rx="3" />
+            <text x="8" y="15">Dropout 41.2 s</text>
+          </g>
+        </g>
+        <g class="pin" style="--i:6" transform={`translate(${wx} ${wy})`}>
+          <circle class="pin__ring" r="9" />
+        </g>
+      </g>
+    </svg>
+  </div>
+  <div class="entry" aria-label="Sensor dropout record">
+    <div class="entry__head">
+      <span>Sensor dropout</span>
+      <span class="entry__time num">41.2 s</span>
+    </div>
+    <dl class="entry__cells notebook">
+      <div><dt>GNSS lost</dt><dd class="num">7.0 s</dd></div>
+      <div><dt>Lidar lost</dt><dd class="num">5.6 s</dd></div>
+      <div><dt>RMS error before</dt><dd class="num">0.33 m</dd></div>
+      <div><dt>Worst error</dt><dd class="num">{traj.worstErr} m</dd></div>
+    </dl>
+    <a class="entry__foot" href="/projects/esekf-imu-gnss-lidar/">Read the case</a>
+  </div>
+  <figcaption id="map-cap">My error-state Kalman filter on a recorded drive: ground truth in ink, the estimate in orange.</figcaption>
+</figure>
+
+<script>
+  // The land is generated, never a picture: contours traced from smooth noise by marching squares.
+  function draw(canvas: HTMLCanvasElement) {
+    const css = getComputedStyle(document.documentElement);
+    const col = (n: string) => css.getPropertyValue(n).trim();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = 640, H = 560;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.scale(dpr, dpr);
+    // seeded value noise
+    let s = 20261129;
+    const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+    const G = 12, grid: number[][] = [];
+    for (let j = 0; j <= G; j++) { grid[j] = []; for (let i = 0; i <= G; i++) grid[j][i] = rnd(); }
+    const sm = (t: number) => t * t * (3 - 2 * t);
+    const noise = (x: number, y: number) => {
+      const gx = (x / W) * (G - 1), gy = (y / H) * (G - 1);
+      const i = Math.floor(gx), j = Math.floor(gy), fx = sm(gx - i), fy = sm(gy - j);
+      const a = grid[j][i], b = grid[j][i + 1], c = grid[j + 1][i], d = grid[j + 1][i + 1];
+      return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
+    };
+    const step = 8, cols = W / step + 1, rows = H / step + 1;
+    const f: number[][] = [];
+    for (let r = 0; r < rows; r++) { f[r] = []; for (let c = 0; c < cols; c++) f[r][c] = noise(c * step, r * step) * 0.75 + noise(c * step * 2.1 % W, r * step * 2.1 % H) * 0.25; }
+    ctx.lineCap = 'round';
+    for (let k = 1; k < 24; k++) {
+      const lv = k / 24;
+      const major = k % 5 === 0;
+      ctx.strokeStyle = col('--color-contour');
+      ctx.globalAlpha = major ? 0.75 : 0.38;
+      ctx.lineWidth = major ? 1.2 : 0.7;
+      ctx.beginPath();
+      for (let r = 0; r < rows - 1; r++) for (let c = 0; c < cols - 1; c++) {
+        const v = [f[r][c], f[r][c + 1], f[r + 1][c + 1], f[r + 1][c]];
+        const x = c * step, y = r * step;
+        const pts: [number, number][] = [];
+        const e = (a: number, b: number) => (lv - a) / (b - a);
+        if ((v[0] < lv) !== (v[1] < lv)) pts.push([x + e(v[0], v[1]) * step, y]);
+        if ((v[1] < lv) !== (v[2] < lv)) pts.push([x + step, y + e(v[1], v[2]) * step]);
+        if ((v[3] < lv) !== (v[2] < lv)) pts.push([x + e(v[3], v[2]) * step, y + step]);
+        if ((v[0] < lv) !== (v[3] < lv)) pts.push([x, y + e(v[0], v[3]) * step]);
+        for (let p = 0; p + 1 < pts.length; p += 2) { ctx.moveTo(pts[p][0], pts[p][1]); ctx.lineTo(pts[p + 1][0], pts[p + 1][1]); }
+      }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    // water: a slate stream across the lower corner
+    ctx.strokeStyle = col('--color-water'); ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(-10, 430); ctx.bezierCurveTo(160, 380, 300, 560, 470, 500); ctx.bezierCurveTo(560, 470, 600, 540, 660, 520); ctx.stroke();
+    // hedges: dotted field boundaries
+    ctx.strokeStyle = col('--color-hedge'); ctx.lineWidth = 1.6; ctx.setLineDash([1.5, 4]);
+    ctx.beginPath(); ctx.moveTo(20, 40); ctx.lineTo(620, 28); ctx.moveTo(330, 34); ctx.lineTo(352, 540); ctx.moveTo(24, 300); ctx.lineTo(628, 286); ctx.stroke();
+    ctx.setLineDash([]);
+    // paper grain and two fold creases, on the map only
+    ctx.globalAlpha = 0.05; ctx.fillStyle = col('--color-ink');
+    for (let n = 0; n < 2600; n++) ctx.fillRect(rnd() * W, rnd() * H, 1, 1);
+    ctx.globalAlpha = 0.08; ctx.fillRect(W / 2, 0, 1, H); ctx.fillRect(0, H / 2, W, 1);
+    ctx.globalAlpha = 1;
+  }
+  const c = document.querySelector<HTMLCanvasElement>('.map__land');
+  document.documentElement.classList.add('js');
+  if (c) {
+    draw(c);
+    const fig = c.closest('.map');
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { fig?.classList.add('is-live'); io.disconnect(); } }), { threshold: 0.3 });
+    if (fig && !matchMedia('(prefers-reduced-motion: reduce)').matches) { fig.classList.add('will-draw'); io.observe(fig); }
+  }
+</script>

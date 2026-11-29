@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { site } from '../../site.config';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, next: all[(i + 1) % all.length] } }));
+}
+const { entry, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const url = `${site.url}/projects/${entry.id}/`;
+const contactHref = site.email ? `mailto:${site.email}?subject=${encodeURIComponent('About: ' + d.title)}` : '/#contact';
+const ogImage = d.cover && d.coverKind === 'image' ? d.cover : '/og.png';
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: d.title,
+    description: d.summary,
+    url,
+    mainEntityOfPage: url,
+    datePublished: d.published.toISOString(),
+    dateModified: d.published.toISOString(),
+    author: { '@type': 'Person', '@id': `${site.url}/#person`, name: site.name, url: `${site.url}/` },
+    image: new URL(d.cover || '/og.png', site.url).href,
+    keywords: [d.area, ...d.stack].join(', '),
+    about: d.area,
+    ...(d.repo ? { isBasedOn: d.repo } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Work', item: `${site.url}/#work` },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+---
+<Base title={`${d.title} | ${site.name}`} description={d.summary} type="article" image={ogImage} jsonld={jsonld} published={d.published}>
+  <article class="article">
+    <header class="container article__head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/#work">Work</a> / <span aria-current="page">{d.area}</span></nav>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.summary}</p>
+      <dl class="article__facts">
+        <div><dt>Area</dt><dd>{d.area}</dd></div>
+        <div><dt>Built with</dt><dd>{d.stack.join(', ')}</dd></div>
+        <div><dt>Context</dt><dd>{d.context}</dd></div>
+        {d.repo && <div><dt>Code</dt><dd><a class="link" href={d.repo}>{d.repo.replace('https://github.com/', '')}</a></dd></div>}
+      </dl>
+    </header>
+    <div class="container">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+    <aside class="container article__close" aria-label="Next steps">
+      <div class="article__cta">
+        <h2>Need this on your robot?</h2>
+        <p class="lead">Tell me what it runs on and where it struggles.</p>
+        <a class="btn btn--primary" href={contactHref}>Email me about it</a>
+      </div>
+      <a class="article__next" href={`/projects/${next.id}/`}>
+        <span class="article__next-label">Next project</span>
+        <span class="article__next-title">{next.data.title}</span>
+      </a>
+    </aside>
+  </article>
+</Base>

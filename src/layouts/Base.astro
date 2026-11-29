@@ -1,0 +1,81 @@
+---
+import '@fontsource/red-hat-display/600.css';
+import '@fontsource/red-hat-text/400.css';
+import '@fontsource/red-hat-text/500.css';
+import '@fontsource/red-hat-mono/400.css';
+import '@fontsource/red-hat-mono/500.css';
+import '../styles/site.css';
+import { site } from '../site.config';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article';
+  jsonld?: object[];
+  published?: Date;
+}
+const { title, description, image = '/og.png', type = 'website', jsonld = [], published } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+const contactHref = site.email ? `mailto:${site.email}` : '/#contact';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="author" content={site.name} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#f6f3ee" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="container nav__in">
+        <a class="wordmark" href="/" aria-label={`${site.name}, home`}>{site.name}</a>
+        <nav aria-label="Main">
+          <ul class="nav__links">
+            <li><a href="/#work">Work</a></li>
+            <li><a href="/#services">Services</a></li>
+            <li><a href="/#about">About</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn--small" href={contactHref}>Email me</a>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="footer">
+      <div class="container footer__in">
+        <p class="footer__colophon">
+          <a class="wordmark" href="/">{site.name}</a>, {site.role.toLowerCase()} in {site.location}.
+          Code for every project is on <a href={site.github}>GitHub</a>{site.linkedin && <>, and I am on <a href={site.linkedin}>LinkedIn</a></>}.
+          Figures and video come from my own repositories.
+        </p>
+        <p class="footer__legal"><small>© {new Date().getFullYear()} {site.name}. Built with Astro, hosted on GitHub Pages.</small></p>
+      </div>
+    </footer>
+  </body>
+</html>

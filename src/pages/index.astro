@@ -1,0 +1,197 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroMap from '../components/HeroMap.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../site.config';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const contactHref = site.email ? `mailto:${site.email}?subject=Project%20enquiry` : '#contact';
+
+const services = [
+  { title: 'Sensor fusion and localization', line: 'IMU, GNSS, lidar and visual odometry fused into one pose you can trust.' },
+  { title: 'Visual SLAM and mapping', line: 'Visual odometry, loop closure and maps for places without GNSS.' },
+  { title: 'Perception', line: 'Camera and depth turned into free space, obstacles and distances.' },
+  { title: 'Planning and control', line: 'Behaviour, path and speed planning, with controllers that track it.' },
+  { title: 'ROS integration', line: 'Nodes, tuning and Gazebo or CARLA simulation before hardware.' },
+];
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${site.url}/#person`,
+    name: site.name,
+    jobTitle: 'Lead Robotics Engineer',
+    url: `${site.url}/`,
+    image: `${site.url}/og.png`,
+    description: site.description,
+    address: { '@type': 'PostalAddress', addressLocality: 'Abu Dhabi', addressCountry: 'AE' },
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: 'Technical University of Crete' },
+      { '@type': 'CollegeOrUniversity', name: 'University of Lincoln' },
+    ],
+    knowsAbout: ['Sensor fusion', 'Kalman filtering', 'Visual SLAM', 'Visual odometry', 'Motion planning', 'ROS', 'Agricultural robotics', 'Autonomous drones'],
+    sameAs: [site.github, site.linkedin].filter(Boolean),
+    ...(site.email ? { email: `mailto:${site.email}` } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: `${site.name}, robotics engineering`,
+    url: `${site.url}/`,
+    founder: { '@id': `${site.url}/#person` },
+    areaServed: 'Worldwide',
+    description: site.description,
+    serviceType: services.map((s) => s.title),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.name,
+    url: `${site.url}/`,
+    author: { '@id': `${site.url}/#person` },
+  },
+];
+---
+<Base title={`${site.name}, robotics engineer for hire: sensor fusion, SLAM and planning`} description={site.description} jsonld={jsonld}>
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1>Robots that know where they are.</h1>
+        <p class="lead">I build localization, perception and planning for drones and ground robots.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href={contactHref}>Email me about a project</a>
+          <a class="btn" href="#work">See the work</a>
+        </div>
+      </div>
+      <HeroMap />
+    </div>
+  </section>
+
+  <section class="case" aria-labelledby="case-h">
+    <div class="container">
+      <div class="head-split">
+        <h2 id="case-h">Three ways a filter fails</h2>
+        <p class="lead">One estimator, tested against a healthy drive, a bad calibration and a full sensor outage.</p>
+      </div>
+      <div class="pinned" data-pinned>
+        <ol class="pinned__panels">
+          <li class="panel" data-step="0">
+            <h3>Healthy sensors</h3>
+            <p>The estimate tracks ground truth, and every error stays inside the filter’s own three-sigma bounds.</p>
+          </li>
+          <li class="panel" data-step="1">
+            <h3>Wrong lidar calibration</h3>
+            <p>A bad lidar-to-IMU transform pulls the estimate off course. Retuning the noise model makes the filter trust the lidar less.</p>
+          </li>
+          <li class="panel" data-step="2">
+            <h3>GNSS and lidar lost</h3>
+            <p>Running on the IMU alone, the uncertainty bounds widen as they should. The error grows from 0.33 m to 2.12 m.</p>
+          </li>
+        </ol>
+        <div class="pinned__visual" data-kind="product">
+          <img class="is-on" src="/media/esekf/phase1_2.webp" alt="Position and orientation errors inside their three-sigma bounds with healthy sensors" width="640" height="480" loading="lazy" />
+          <img src="/media/esekf/phase2_1.webp" alt="Estimated trajectory pulled away from ground truth by a lidar miscalibration" width="640" height="480" loading="lazy" />
+          <img src="/media/esekf/phase3_2.webp" alt="Error plots with the uncertainty bounds widening during the sensor dropout" width="640" height="480" loading="lazy" />
+        </div>
+      </div>
+      <p class="case__more"><a class="link" href="/projects/esekf-imu-gnss-lidar/">Read the full case</a></p>
+    </div>
+  </section>
+
+  <section id="work" class="work" aria-labelledby="work-h">
+    <div class="container">
+      <div class="head-split">
+        <h2 id="work-h">The work, with the code</h2>
+        <p class="lead">Each project opens with its method, results and video.</p>
+      </div>
+      <ul class="index" role="list">
+        {projects.map((p, i) => (
+          <li class:list={['index__row', { 'index__row--lead': i === 0 }]}>
+            <a class="index__link" href={`/projects/${p.id}/`}>
+              <span class="index__thumb" data-kind="product">
+                {p.data.cover ? <img src={p.data.cover} alt="" width="320" height="200" loading="lazy" /> : <span class="index__mark">{p.data.area}</span>}
+              </span>
+              <span class="index__title">{p.data.title}</span>
+              <span class="index__area">{p.data.area}</span>
+              <span class="index__ctx">{p.data.context.split(',')[0]}</span>
+            </a>
+          </li>
+        ))}
+        <li class="index__row index__row--soon">
+          <div class="index__link">
+            <span class="index__thumb"><span class="index__mark">Visual SLAM</span></span>
+            <span class="index__title">Hybrid visual SLAM, my thesis</span>
+            <span class="index__area">Visual SLAM</span>
+            <span class="index__ctx">Write-up and code coming</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="services" class="services" aria-labelledby="services-h">
+    <div class="container services__grid">
+      <div>
+        <h2 id="services-h">What I can build for you</h2>
+        <p class="lead">Available for contract and project work.</p>
+      </div>
+      <ul class="rows" role="list">
+        {services.map((s) => (
+          <li class="row">
+            <h3>{s.title}</h3>
+            <p>{s.line}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="about" class="about" aria-labelledby="about-h">
+    <div class="container">
+      <h2 id="about-h" class="visually-hidden">About</h2>
+      <p class="statement">I lead robotics engineering on autonomous aerial and ground robots, and I take on outside projects where the hard part is the robot knowing where it is.</p>
+      <dl class="facts">
+        <div><dt>Now</dt><dd>Lead Robotics Engineer, {site.location}</dd></div>
+        <div><dt>Studied</dt><dd>Technical University of Crete, University of Lincoln</dd></div>
+        <div><dt>Works in</dt><dd>C++, Python, ROS, OpenCV, Gazebo, CARLA</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <div class="container contact__grid">
+      <h2 id="contact-h">Tell me about the robot.</h2>
+      <div class="contact__details">
+        <p class="lead">What it is, where it runs and what it gets wrong today.</p>
+        <p class="contact__email">
+          {site.email
+            ? <a class="contact__big" href={contactHref}>{site.email}</a>
+            : <span class="fill" data-fill="email">Your contact email</span>}
+        </p>
+        <ul class="contact__links" role="list">
+          <li><a class="link" href={site.github}>GitHub</a></li>
+          {site.linkedin ? <li><a class="link" href={site.linkedin}>LinkedIn</a></li> : <li><span class="fill" data-fill="linkedin">LinkedIn profile</span></li>}
+          <li>Based in {site.location}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const root = document.querySelector('[data-pinned]');
+    if (root) {
+      const imgs = root.querySelectorAll('.pinned__visual img');
+      const io = new IntersectionObserver((es) => {
+        es.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const n = Number((e.target as HTMLElement).dataset.step);
+          imgs.forEach((im, i) => im.classList.toggle('is-on', i === n));
+          root.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('is-on', i === n));
+        });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      root.querySelectorAll('.panel').forEach((p) => io.observe(p));
+      root.classList.add('is-js');
+    }
+  </script>
+</Base>
