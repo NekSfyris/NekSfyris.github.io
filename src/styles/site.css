@@ -1,7 +1,6 @@
 /* Hallmark · shape: Narrative Workflow (case, index, services, about, contact) · genre: modern-minimal · theme: Furrow (deal 2/3, seed professional-portfolio-freelance-robotics-1b76·d71c020d·2026-11-29·r0) · job: hire · draw: d9c290
  * hero: Stage (swapped from Banner: the map is the signature and needs the first screen) · nav: edge-aligned (swapped from search-led: four destinations, nothing to search) · footer: colophon block · imagery: the product: the user's own plots and simulation video from his repositories, no library photographs · signature: the user's own ES-EKF run drawn on a generated survey map, dropout pinned, its record open as a notebook card
  * axes: light/grotesk-sans/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · waive F4: the contact form sits on the tangerine field, where a tangerine primary would vanish, so its submit is the ink key */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a portfolio argues by evidence, so the hero carries a real failure case and its numbers instead of a claim */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -104,7 +103,7 @@
 /* ---------- index of work ---------- */
 .index { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-ink); }
 .index__row { border-bottom: var(--rule-hair) solid var(--color-rule); }
-.index__link { display: grid; grid-template-columns: 160px minmax(0, 6fr) minmax(0, 2.5fr) minmax(0, 3fr); gap: var(--gap-columns); align-items: center; padding-block: var(--space-md); color: inherit; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
+.index__link { display: grid; grid-template-columns: 160px minmax(0, 8fr) minmax(0, 3fr); gap: var(--gap-columns); align-items: center; padding-block: var(--space-md); color: inherit; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
 a.index__link:hover { background: var(--color-paper-2); }
 a.index__link:hover .index__title { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
 .index__thumb { position: relative; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; background: var(--color-sheet); outline: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent); outline-offset: -1px; display: grid; place-items: center; }
@@ -127,6 +126,11 @@ a.index__link:hover .index__title { text-decoration: underline; text-decoration-
 .rows { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-ink); }
 .row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: baseline; padding-block: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .row p { color: var(--color-muted); }
+
+/* ---------- services facts ---------- */
+.services__facts { display: grid; gap: var(--space-md); margin: var(--space-sm) 0 0; padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.services__facts dt { font-size: var(--text-sm); color: var(--color-muted); font-weight: 500; }
+.services__facts dd { margin: var(--space-2xs) 0 0; }
 
 /* ---------- about statement ---------- */
 .statement { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-section); letter-spacing: var(--tracking-display); line-height: 1.08; max-width: 24ch; text-wrap: balance; }

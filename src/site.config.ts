@@ -2,7 +2,7 @@
 export const site = {
   name: 'Nektarios Sfyris',
   // Used in the footer and search results. Change freely, e.g. 'Robotics expert'.
-  role: 'Robotics expert',
+  role: 'Robotics Engineer',
   url: 'https://neksfyris.github.io',
   linkedin: 'https://www.linkedin.com/in/neksfyris/',
   github: 'https://github.com/NekSfyris',
@@ -11,5 +11,5 @@ export const site = {
   // it can only send to that address, never read anything.
   web3formsKey: '5bcc5eb7-a8ea-499c-be06-a21d8bd2ed6c',
   description:
-    'Robotics expert for hire. Sensor fusion, GNSS-denied localization, visual SLAM, perception and motion planning for drones and ground robots.',
+    'Robotics Engineer for hire. Sensor fusion, GNSS-denied localization, visual SLAM, perception and motion planning for drones and ground robots.',
 };

@@ -2,7 +2,7 @@
 import { site } from '../site.config';
 // Messages go through Web3Forms to the email address the access key was created with.
 // Spam defence, in layers: hCaptcha (checked by Web3Forms on its server), a hidden honeypot,
-// a minimum fill time, length limits, and a per-browser cooldown after each send.
+// length limits, and a per-browser cooldown after each send.
 const key = site.web3formsKey;
 ---
 <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" data-ready={key ? 'true' : 'false'} novalidate>
@@ -27,7 +27,7 @@ const key = site.web3formsKey;
   </div>
   <div class="field">
     <label for="cf-message">The robot, and what it gets wrong today</label>
-    <textarea id="cf-message" name="message" rows="5" required minlength="20" maxlength="4000"></textarea>
+    <textarea id="cf-message" name="message" rows="5" required maxlength="4000"></textarea>
   </div>
 
   <div class="h-captcha" data-captcha="true"></div>
@@ -44,9 +44,7 @@ const key = site.web3formsKey;
     const status = form.querySelector<HTMLElement>('.form__status')!;
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     const COOLDOWN_MS = 10 * 60 * 1000;   // one message per browser every 10 minutes
-    const MIN_FILL_MS = 4000;             // humans take longer than 4 s to write a message
     const STORE = 'cf-last-sent';
-    let shownAt = 0;
     let captchaLoaded = false;
 
     const say = (msg: string, kind: 'ok' | 'error' | '' = '') => { status.textContent = msg; status.dataset.kind = kind; };
@@ -62,9 +60,9 @@ const key = site.web3formsKey;
       document.body.appendChild(s);
     };
     new IntersectionObserver((es, io) => {
-      if (es.some((e) => e.isIntersecting)) { shownAt = Date.now(); loadCaptcha(); io.disconnect(); }
+      if (es.some((e) => e.isIntersecting)) { loadCaptcha(); io.disconnect(); }
     }, { rootMargin: '200px' }).observe(form);
-    form.addEventListener('focusin', () => { if (!shownAt) shownAt = Date.now(); loadCaptcha(); }, { once: true });
+    form.addEventListener('focusin', loadCaptcha, { once: true });
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -72,13 +70,12 @@ const key = site.web3formsKey;
       if (!form.checkValidity()) {
         const bad = form.querySelector<HTMLInputElement>(':invalid');
         bad?.focus();
-        say(bad?.name === 'email' ? 'Please enter a valid email address.' : bad?.name === 'message' ? 'Please write at least a couple of sentences.' : 'Please fill in your name, email and message.', 'error');
+        say(bad?.name === 'email' ? 'Please enter a valid email address.' : 'Please fill in your name, email and message.', 'error');
         return;
       }
       const wait = lastSent() + COOLDOWN_MS - Date.now();
       if (wait > 0) { say(`Thanks, your last message is on its way. You can send another in ${Math.ceil(wait / 60000)} min.`, 'error'); return; }
       if ((form.elements.namedItem('botcheck') as HTMLInputElement).checked) return;
-      if (shownAt && Date.now() - shownAt < MIN_FILL_MS) { say('That was quick. Please check your message and send again.', 'error'); return; }
       const data = new FormData(form);
       if (!data.get('h-captcha-response')) { say('Please complete the check above the button.', 'error'); return; }
 

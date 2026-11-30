@@ -10,11 +10,11 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
 const contactHref = '#contact';
 
 const services = [
-  { title: 'Navigation without GNSS', line: 'IMU, GNSS, lidar and visual fusion that keeps a drone or rover localized when satellites drop.' },
-  { title: 'Visual SLAM and mapping', line: 'Visual odometry, loop closure and maps for indoor and cluttered sites.' },
-  { title: 'Perception', line: 'Cameras, depth and lidar turned into free space, obstacles and distances.' },
-  { title: 'Planning and control', line: 'Behaviour, path and speed planning, with controllers that track it.' },
-  { title: 'ROS integration and simulation', line: 'Nodes, tuning and Gazebo or CARLA testing before hardware.' },
+  { title: 'GNSS-denied navigation and state estimation', line: 'Fusion that keeps robots localized when GNSS drops.' },
+  { title: 'Visual SLAM and mapping', line: 'Visual odometry, loop closure and maps indoors.' },
+  { title: 'Perception', line: 'Camera, depth and lidar turned into obstacles and free space.' },
+  { title: 'Planning and control', line: 'Behaviour, path and speed planning, tracked by the controller.' },
+  { title: 'ROS integration and simulation', line: 'Nodes, tuning and simulation before hardware.' },
 ];
 
 const jsonld = [
@@ -110,7 +110,6 @@ const jsonld = [
               </span>
               <span class="index__title">{p.data.title}</span>
               <span class="index__area">{p.data.area}</span>
-              <span class="index__ctx">{p.data.stack.slice(0, 3).join(', ')}</span>
             </a>
           </li>
         ))}
@@ -118,8 +117,7 @@ const jsonld = [
           <div class="index__link">
             <span class="index__thumb"><span class="index__mark">Visual SLAM</span></span>
             <span class="index__title">Hybrid visual SLAM, my thesis</span>
-            <span class="index__area">Visual SLAM</span>
-            <span class="index__ctx">Write-up and code coming soon</span>
+            <span class="index__area">Write-up coming soon</span>
           </div>
         </li>
       </ul>
@@ -130,7 +128,10 @@ const jsonld = [
     <div class="container services__grid">
       <div>
         <h2 id="services-h">What I can build for you</h2>
-        <p class="lead">Available for contract and project work.</p>
+        <p class="lead">For drones, ground vehicles and field robots, on contract or per project.</p>
+        <dl class="services__facts">
+          <div><dt>Works in</dt><dd>C++, Python, ROS, OpenCV, Gazebo, CARLA</dd></div>
+        </dl>
       </div>
       <ul class="rows" role="list">
         {services.map((s) => (
@@ -140,18 +141,6 @@ const jsonld = [
           </li>
         ))}
       </ul>
-    </div>
-  </section>
-
-  <section id="about" class="about" aria-labelledby="about-h">
-    <div class="container">
-      <h2 id="about-h" class="visually-hidden">About</h2>
-      <p class="statement">I build the software that lets drones and ground robots know where they are, see what is around them and decide what to do next.</p>
-      <dl class="facts">
-        <div><dt>Focus</dt><dd>Localization, SLAM, perception and planning</dd></div>
-        <div><dt>Platforms</dt><dd>Drones, ground vehicles and field robots</dd></div>
-        <div><dt>Works in</dt><dd>C++, Python, ROS, OpenCV, Gazebo, CARLA</dd></div>
-      </dl>
     </div>
   </section>
 
