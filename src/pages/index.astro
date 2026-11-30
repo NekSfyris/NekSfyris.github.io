@@ -3,16 +3,18 @@ import Base from '../layouts/Base.astro';
 import HeroMap from '../components/HeroMap.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../site.config';
+import Ext from '../components/Ext.astro';
+import ContactForm from '../components/ContactForm.astro';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
-const contactHref = site.email ? `mailto:${site.email}?subject=Project%20enquiry` : '#contact';
+const contactHref = '#contact';
 
 const services = [
-  { title: 'Sensor fusion and localization', line: 'IMU, GNSS, lidar and visual odometry fused into one pose you can trust.' },
-  { title: 'Visual SLAM and mapping', line: 'Visual odometry, loop closure and maps for places without GNSS.' },
-  { title: 'Perception', line: 'Camera and depth turned into free space, obstacles and distances.' },
+  { title: 'Navigation without GNSS', line: 'IMU, GNSS, lidar and visual fusion that keeps a drone or rover localized when satellites drop.' },
+  { title: 'Visual SLAM and mapping', line: 'Visual odometry, loop closure and maps for indoor and cluttered sites.' },
+  { title: 'Perception', line: 'Cameras, depth and lidar turned into free space, obstacles and distances.' },
   { title: 'Planning and control', line: 'Behaviour, path and speed planning, with controllers that track it.' },
-  { title: 'ROS integration', line: 'Nodes, tuning and Gazebo or CARLA simulation before hardware.' },
+  { title: 'ROS integration and simulation', line: 'Nodes, tuning and Gazebo or CARLA testing before hardware.' },
 ];
 
 const jsonld = [
@@ -21,18 +23,12 @@ const jsonld = [
     '@type': 'Person',
     '@id': `${site.url}/#person`,
     name: site.name,
-    jobTitle: 'Lead Robotics Engineer',
+    jobTitle: 'Robotics Engineer',
     url: `${site.url}/`,
     image: `${site.url}/og.png`,
     description: site.description,
-    address: { '@type': 'PostalAddress', addressLocality: 'Abu Dhabi', addressCountry: 'AE' },
-    alumniOf: [
-      { '@type': 'CollegeOrUniversity', name: 'Technical University of Crete' },
-      { '@type': 'CollegeOrUniversity', name: 'University of Lincoln' },
-    ],
-    knowsAbout: ['Sensor fusion', 'Kalman filtering', 'Visual SLAM', 'Visual odometry', 'Motion planning', 'ROS', 'Agricultural robotics', 'Autonomous drones'],
+    knowsAbout: ['Sensor fusion', 'Kalman filtering', 'GNSS-denied navigation', 'Visual SLAM', 'Visual odometry', 'Perception', 'Motion planning', 'ROS', 'Agricultural robotics', 'Autonomous drones'],
     sameAs: [site.github, site.linkedin].filter(Boolean),
-    ...(site.email ? { email: `mailto:${site.email}` } : {}),
   },
   {
     '@context': 'https://schema.org',
@@ -114,7 +110,7 @@ const jsonld = [
               </span>
               <span class="index__title">{p.data.title}</span>
               <span class="index__area">{p.data.area}</span>
-              <span class="index__ctx">{p.data.context.split(',')[0]}</span>
+              <span class="index__ctx">{p.data.stack.slice(0, 3).join(', ')}</span>
             </a>
           </li>
         ))}
@@ -123,7 +119,7 @@ const jsonld = [
             <span class="index__thumb"><span class="index__mark">Visual SLAM</span></span>
             <span class="index__title">Hybrid visual SLAM, my thesis</span>
             <span class="index__area">Visual SLAM</span>
-            <span class="index__ctx">Write-up and code coming</span>
+            <span class="index__ctx">Write-up and code coming soon</span>
           </div>
         </li>
       </ul>
@@ -150,10 +146,10 @@ const jsonld = [
   <section id="about" class="about" aria-labelledby="about-h">
     <div class="container">
       <h2 id="about-h" class="visually-hidden">About</h2>
-      <p class="statement">I lead robotics engineering on autonomous aerial and ground robots, and I take on outside projects where the hard part is the robot knowing where it is.</p>
+      <p class="statement">I build the software that lets drones and ground robots know where they are, see what is around them and decide what to do next.</p>
       <dl class="facts">
-        <div><dt>Now</dt><dd>Lead Robotics Engineer, {site.location}</dd></div>
-        <div><dt>Studied</dt><dd>Technical University of Crete, University of Lincoln</dd></div>
+        <div><dt>Focus</dt><dd>Localization, SLAM, perception and planning</dd></div>
+        <div><dt>Platforms</dt><dd>Drones, ground vehicles and field robots</dd></div>
         <div><dt>Works in</dt><dd>C++, Python, ROS, OpenCV, Gazebo, CARLA</dd></div>
       </dl>
     </div>
@@ -161,20 +157,15 @@ const jsonld = [
 
   <section id="contact" class="contact" aria-labelledby="contact-h">
     <div class="container contact__grid">
-      <h2 id="contact-h">Tell me about the robot.</h2>
-      <div class="contact__details">
+      <div class="contact__intro">
+        <h2 id="contact-h">Tell me about the robot.</h2>
         <p class="lead">What it is, where it runs and what it gets wrong today.</p>
-        <p class="contact__email">
-          {site.email
-            ? <a class="contact__big" href={contactHref}>{site.email}</a>
-            : <span class="fill" data-fill="email">Your contact email</span>}
-        </p>
         <ul class="contact__links" role="list">
-          <li><a class="link" href={site.github}>GitHub</a></li>
-          {site.linkedin ? <li><a class="link" href={site.linkedin}>LinkedIn</a></li> : <li><span class="fill" data-fill="linkedin">LinkedIn profile</span></li>}
-          <li>Based in {site.location}</li>
+          <li><Ext class="link" href={site.linkedin}>LinkedIn</Ext></li>
+          <li><Ext class="link" href={site.github}>GitHub</Ext></li>
         </ul>
       </div>
+      <ContactForm />
     </div>
   </section>
 

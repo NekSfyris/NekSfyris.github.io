@@ -3,7 +3,6 @@ title: "Place recognition for visual SLAM: a ROS wrapper for FBoW"
 summary: "A ROS node that recognises places a robot has seen before from its camera, using a vocabulary built from my own RealSense recordings."
 area: "Visual SLAM"
 stack: ["C++", "ROS", "OpenCV", "FBoW", "Intel RealSense D435"]
-context: "Personal project"
 repo: "https://github.com/NekSfyris/fbow_ros"
 order: 8
 cover: ""

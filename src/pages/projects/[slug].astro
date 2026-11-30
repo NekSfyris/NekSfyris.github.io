@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { site } from '../../site.config';
+import Ext from '../../components/Ext.astro';
 
 export async function getStaticPaths() {
   const all = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
@@ -11,7 +12,7 @@ const { entry, next } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
 const url = `${site.url}/projects/${entry.id}/`;
-const contactHref = site.email ? `mailto:${site.email}?subject=${encodeURIComponent('About: ' + d.title)}` : '/#contact';
+const contactHref = '/#contact';
 const ogImage = d.cover && d.coverKind === 'image' ? d.cover : '/og.png';
 
 const jsonld = [
@@ -50,13 +51,13 @@ const jsonld = [
       <dl class="article__facts">
         <div><dt>Area</dt><dd>{d.area}</dd></div>
         <div><dt>Built with</dt><dd>{d.stack.join(', ')}</dd></div>
-        <div><dt>Context</dt><dd>{d.context}</dd></div>
-        {d.repo && <div><dt>Code</dt><dd><a class="link" href={d.repo}>{d.repo.replace('https://github.com/', '')}</a></dd></div>}
+        {d.repo && <div><dt>Code</dt><dd><Ext class="link" href={d.repo}>{d.repo.replace('https://github.com/', '')}</Ext></dd></div>}
       </dl>
     </header>
     <div class="container">
       <div class="prose">
         <Content />
+        {d.credits && <p class="credits">{d.credits}</p>}
       </div>
     </div>
     <aside class="container article__close" aria-label="Next steps">

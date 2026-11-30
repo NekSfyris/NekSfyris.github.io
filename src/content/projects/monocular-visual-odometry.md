@@ -3,7 +3,7 @@ title: "Camera trajectory from monocular visual odometry"
 summary: "Feature-based visual odometry that recovers a car’s path from its camera images alone."
 area: "Visual odometry"
 stack: ["Python", "OpenCV", "ORB / SURF", "PnP"]
-context: "Self-driving cars coursework, built on the course’s CARLA image set"
+credits: "Built on the dataset and starter framework of the University of Toronto Self-Driving Cars Specialization."
 repo: "https://github.com/NekSfyris/Monocular_Visual_Odometry"
 order: 4
 cover: "/media/monocular-visual-odometry/features.webp"

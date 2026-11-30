@@ -3,7 +3,7 @@ title: "IMU, GNSS and lidar fusion with an error-state Kalman filter"
 summary: "A vehicle pose estimator that keeps working through a bad calibration and a full loss of GNSS and lidar."
 area: "Sensor fusion"
 stack: ["Python", "NumPy", "Error-state EKF", "Quaternions"]
-context: "Self-driving cars coursework, built on the course’s recorded dataset"
+credits: "Built on the dataset and starter framework of the University of Toronto Self-Driving Cars Specialization."
 repo: "https://github.com/NekSfyris/ESEKF_IMU_GNSS_Lidar"
 order: 3
 cover: "/media/esekf/phase3_1.webp"

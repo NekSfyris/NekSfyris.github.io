@@ -3,7 +3,6 @@ title: "Keyboard teleoperation for the NAO humanoid"
 summary: "A C++ ROS package to drive a NAO v5 robot’s base and head from the keyboard."
 area: "Humanoid robotics"
 stack: ["C++", "ROS Kinetic", "naoqi_driver"]
-context: "Personal project"
 repo: "https://github.com/NekSfyris/Nao-Keyboard-Teleoperation"
 order: 10
 cover: ""

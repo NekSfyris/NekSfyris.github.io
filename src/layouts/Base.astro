@@ -6,6 +6,8 @@ import '@fontsource/red-hat-mono/400.css';
 import '@fontsource/red-hat-mono/500.css';
 import '../styles/site.css';
 import { site } from '../site.config';
+import Ext from '../components/Ext.astro';
+import Mark from '../components/Mark.astro';
 
 interface Props {
   title: string;
@@ -18,7 +20,7 @@ interface Props {
 const { title, description, image = '/og.png', type = 'website', jsonld = [], published } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
-const contactHref = site.email ? `mailto:${site.email}` : '/#contact';
+const contactHref = '/#contact';
 ---
 <!doctype html>
 <html lang="en">
@@ -32,6 +34,8 @@ const contactHref = site.email ? `mailto:${site.email}` : '/#contact';
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#f6f3ee" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
@@ -53,7 +57,7 @@ const contactHref = site.email ? `mailto:${site.email}` : '/#contact';
     <a class="skip" href="#main">Skip to content</a>
     <header class="nav">
       <div class="container nav__in">
-        <a class="wordmark" href="/" aria-label={`${site.name}, home`}>{site.name}</a>
+        <a class="wordmark" href="/" aria-label={`${site.name}, home`}><Mark size={30} />{site.name}</a>
         <nav aria-label="Main">
           <ul class="nav__links">
             <li><a href="/#work">Work</a></li>
@@ -70,9 +74,8 @@ const contactHref = site.email ? `mailto:${site.email}` : '/#contact';
     <footer class="footer">
       <div class="container footer__in">
         <p class="footer__colophon">
-          <a class="wordmark" href="/">{site.name}</a>, {site.role.toLowerCase()} in {site.location}.
-          Code for every project is on <a href={site.github}>GitHub</a>{site.linkedin && <>, and I am on <a href={site.linkedin}>LinkedIn</a></>}.
-          Figures and video come from my own repositories.
+          <a class="wordmark" href="/">{site.name}</a>, {site.role.toLowerCase()}: navigation without GNSS, visual SLAM, perception and motion planning for drones and ground robots.
+          The code is on <Ext href={site.github}>GitHub</Ext>, and I am on <Ext href={site.linkedin}>LinkedIn</Ext>.
         </p>
         <p class="footer__legal"><small>© {new Date().getFullYear()} {site.name}. Built with Astro, hosted on GitHub Pages.</small></p>
       </div>

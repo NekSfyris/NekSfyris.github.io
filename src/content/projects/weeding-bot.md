@@ -3,9 +3,9 @@ title: "An autonomous weeding robot in Gazebo"
 summary: "A Thorvald field robot that drives the crop rows, finds weeds by colour in each crop and sprays each one."
 area: "Agricultural robotics"
 stack: ["ROS Melodic", "Python", "OpenCV", "AMCL", "move_base", "Gazebo"]
-context: "MSc module project, University of Lincoln"
 repo: "https://github.com/NekSfyris/weeding_bot"
 order: 2
+credits: "Runs on the Thorvald simulation and field world from the University of Lincoln's CMP9767M robotics module."
 cover: "/media/weeding-bot/run-poster.webp"
 coverAlt: "Thorvald robot in a simulated field spraying weeds between crop rows"
 coverKind: "video"

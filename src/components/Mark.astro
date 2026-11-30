@@ -1,0 +1,15 @@
+---
+// The logo: an N drawn as a route, with a small rover at its end. Colours come from the theme tokens.
+interface Props { size?: number }
+const { size = 32 } = Astro.props;
+---
+<svg class="mark" width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <rect class="mark__tile" width="64" height="64" rx="14" />
+  <path class="mark__route" d="M15 50 V15 L46 47 V30" />
+  <g transform="translate(46 16.5)">
+    <rect class="mark__robot" x="-12.5" y="-6.5" width="4" height="13" rx="2" />
+    <rect class="mark__robot" x="8.5" y="-6.5" width="4" height="13" rx="2" />
+    <rect class="mark__robot" x="-7.5" y="-9" width="15" height="18" rx="4.5" />
+    <path class="mark__tile" d="M0 -5.5 L4 1.5 L-4 1.5 Z" />
+  </g>
+</svg>

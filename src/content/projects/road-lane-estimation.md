@@ -3,7 +3,7 @@ title: "Drivable space, lanes and distance to cars from one camera"
 summary: "Semantic segmentation and depth turned into a 3D ground plane, lane boundaries and the distance to vehicles ahead."
 area: "Perception"
 stack: ["Python", "OpenCV", "NumPy", "RANSAC"]
-context: "Self-driving cars coursework, built on the course’s CARLA dataset"
+credits: "Built on the dataset and starter framework of the University of Toronto Self-Driving Cars Specialization."
 repo: "https://github.com/NekSfyris/Road-and-Lane-Estimation"
 order: 7
 cover: "/media/road-lane-estimation/lanes-final.webp"

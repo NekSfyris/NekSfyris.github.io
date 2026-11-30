@@ -8,7 +8,7 @@ const projects = defineCollection({
     summary: z.string(),          // one line, used on the home index and as the meta description
     area: z.string(),             // e.g. Sensor fusion
     stack: z.array(z.string()),
-    context: z.string(),          // honest origin: coursework, MSc module, personal tool
+    credits: z.string().optional(), // optional one-line acknowledgement shown at the end of the article
     repo: z.string().url().optional(),
     order: z.number(),
     cover: z.string().default(""), // path under /public, empty for none

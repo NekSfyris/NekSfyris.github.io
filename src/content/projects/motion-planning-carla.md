@@ -3,7 +3,7 @@ title: "Behaviour and motion planning for a self-driving car in CARLA"
 summary: "A full planning stack that follows lanes, stops at stop signs, follows a lead car and avoids parked vehicles."
 area: "Motion planning"
 stack: ["Python", "CARLA", "SciPy optimization", "PID / Stanley control"]
-context: "Self-driving cars coursework, built on the course’s CARLA scenario and code framework"
+credits: "Built on the dataset and starter framework of the University of Toronto Self-Driving Cars Specialization."
 repo: "https://github.com/NekSfyris/Motion_Planning_CARLA"
 order: 1
 cover: "/media/motion-planning-carla/run-poster.webp"

@@ -3,7 +3,7 @@ title: "Occupancy grid mapping from 2D lidar"
 summary: "A probabilistic map of free and occupied space, built scan by scan with an inverse sensor model and log-odds updates."
 area: "Mapping"
 stack: ["Python", "NumPy", "Inverse sensor model", "Log-odds"]
-context: "Self-driving cars coursework"
+credits: "Built on the dataset and starter framework of the University of Toronto Self-Driving Cars Specialization."
 repo: "https://github.com/NekSfyris/occupancy_grid_mapping_2DLidar"
 order: 6
 cover: "/media/occupancy-grid-mapping/occupancy-grid-belief-map-poster.webp"

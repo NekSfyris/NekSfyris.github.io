@@ -1,0 +1,106 @@
+---
+import { site } from '../site.config';
+// Messages go through Web3Forms to the email address the access key was created with.
+// Spam defence, in layers: hCaptcha (checked by Web3Forms on its server), a hidden honeypot,
+// a minimum fill time, length limits, and a per-browser cooldown after each send.
+const key = site.web3formsKey;
+---
+<form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" data-ready={key ? 'true' : 'false'} novalidate>
+  <input type="hidden" name="access_key" value={key} />
+  <input type="hidden" name="subject" value="New project enquiry from neksfyris.github.io" />
+  <input type="hidden" name="from_name" value="neksfyris.github.io" />
+  <input type="checkbox" name="botcheck" class="form__trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <div class="form__row">
+    <div class="field">
+      <label for="cf-name">Your name</label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="100" />
+    </div>
+    <div class="field">
+      <label for="cf-email">Email</label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200" />
+    </div>
+  </div>
+  <div class="field">
+    <label for="cf-company">Company <span class="field__opt">(optional)</span></label>
+    <input id="cf-company" name="company" type="text" autocomplete="organization" maxlength="150" />
+  </div>
+  <div class="field">
+    <label for="cf-message">The robot, and what it gets wrong today</label>
+    <textarea id="cf-message" name="message" rows="5" required minlength="20" maxlength="4000"></textarea>
+  </div>
+
+  <div class="h-captcha" data-captcha="true"></div>
+
+  <div class="form__foot">
+    <button class="btn btn--ink" type="submit">Send message</button>
+    <p class="form__status" role="status" aria-live="polite">{key ? '' : 'The form is not connected yet: add the Web3Forms key in site.config.ts.'}</p>
+  </div>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('.form__status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const COOLDOWN_MS = 10 * 60 * 1000;   // one message per browser every 10 minutes
+    const MIN_FILL_MS = 4000;             // humans take longer than 4 s to write a message
+    const STORE = 'cf-last-sent';
+    let shownAt = 0;
+    let captchaLoaded = false;
+
+    const say = (msg: string, kind: 'ok' | 'error' | '' = '') => { status.textContent = msg; status.dataset.kind = kind; };
+    const lastSent = () => { try { return Number(localStorage.getItem(STORE) || 0); } catch { return 0; } };
+
+    // Load hCaptcha only when the form comes into view, so the page stays fast.
+    const loadCaptcha = () => {
+      if (captchaLoaded || form.dataset.ready !== 'true') return;
+      captchaLoaded = true;
+      const s = document.createElement('script');
+      s.src = 'https://web3forms.com/client/script.js';
+      s.async = true; s.defer = true;
+      document.body.appendChild(s);
+    };
+    new IntersectionObserver((es, io) => {
+      if (es.some((e) => e.isIntersecting)) { shownAt = Date.now(); loadCaptcha(); io.disconnect(); }
+    }, { rootMargin: '200px' }).observe(form);
+    form.addEventListener('focusin', () => { if (!shownAt) shownAt = Date.now(); loadCaptcha(); }, { once: true });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (form.dataset.ready !== 'true') { say('The form is not connected yet.', 'error'); return; }
+      if (!form.checkValidity()) {
+        const bad = form.querySelector<HTMLInputElement>(':invalid');
+        bad?.focus();
+        say(bad?.name === 'email' ? 'Please enter a valid email address.' : bad?.name === 'message' ? 'Please write at least a couple of sentences.' : 'Please fill in your name, email and message.', 'error');
+        return;
+      }
+      const wait = lastSent() + COOLDOWN_MS - Date.now();
+      if (wait > 0) { say(`Thanks, your last message is on its way. You can send another in ${Math.ceil(wait / 60000)} min.`, 'error'); return; }
+      if ((form.elements.namedItem('botcheck') as HTMLInputElement).checked) return;
+      if (shownAt && Date.now() - shownAt < MIN_FILL_MS) { say('That was quick. Please check your message and send again.', 'error'); return; }
+      const data = new FormData(form);
+      if (!data.get('h-captcha-response')) { say('Please complete the check above the button.', 'error'); return; }
+
+      button.disabled = true;
+      say('Sending…');
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.success) {
+          try { localStorage.setItem(STORE, String(Date.now())); } catch {}
+          form.reset();
+          say('Thank you. Your message has been sent, and I will reply by email.', 'ok');
+        } else {
+          say(json.message ? `It did not send: ${json.message}` : 'It did not send. Please try again in a minute.', 'error');
+        }
+      } catch {
+        say('It did not send: the connection failed. Please try again.', 'error');
+      } finally {
+        button.disabled = false;
+        // hCaptcha tokens are single use
+        (window as any).hcaptcha?.reset?.();
+      }
+    });
+  }
+</script>
