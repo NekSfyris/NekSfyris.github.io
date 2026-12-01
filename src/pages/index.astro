@@ -23,7 +23,7 @@ const jsonld = [
     '@type': 'Person',
     '@id': `${site.url}/#person`,
     name: site.name,
-    jobTitle: 'Robotics Engineer',
+    jobTitle: 'Robotics and Autonomy Consultant',
     url: `${site.url}/`,
     image: `${site.url}/og.png`,
     description: site.description,
@@ -49,7 +49,7 @@ const jsonld = [
   },
 ];
 ---
-<Base title={`${site.name}, robotics engineer for hire: sensor fusion, SLAM and planning`} description={site.description} jsonld={jsonld}>
+<Base title={`${site.name}, robotics and autonomy consultant: GNSS-denied navigation, SLAM, perception`} description={site.description} jsonld={jsonld}>
   <section class="hero">
     <div class="container hero__grid">
       <div class="hero__text">
@@ -67,39 +67,43 @@ const jsonld = [
   <section class="case" aria-labelledby="case-h">
     <div class="container">
       <div class="head-split">
-        <h2 id="case-h">Three ways a filter fails</h2>
-        <p class="lead">One estimator, tested against a healthy drive, a bad calibration and a full sensor outage.</p>
+        <h2 id="case-h">Where I can help</h2>
+        <p class="lead">Four problems I solve, and what the result looks like.</p>
       </div>
       <div class="pinned" data-pinned>
         <ol class="pinned__panels">
           <li class="panel" data-step="0">
-            <h3>Healthy sensors</h3>
-            <p>The estimate tracks ground truth, and every error stays inside the filter’s own three-sigma bounds.</p>
+            <h3>Drones that fly without GNSS</h3>
+            <p>Under bridges, indoors or near jamming, a drone still needs a position it can trust. I build the sensor fusion and visual tracking that give it one.</p>
           </li>
           <li class="panel" data-step="1">
-            <h3>Wrong lidar calibration</h3>
-            <p>A bad lidar-to-IMU transform pulls the estimate off course. Retuning the noise model makes the filter trust the lidar less.</p>
+            <h3>Field robots that work the rows</h3>
+            <p>Localization, row-following navigation and detection, so the robot treats each plant and not the whole field.</p>
           </li>
           <li class="panel" data-step="2">
-            <h3>GNSS and lidar lost</h3>
-            <p>Running on the IMU alone, the uncertainty bounds widen as they should. The error grows from 0.33 m to 2.12 m.</p>
+            <h3>Maps a robot can plan on</h3>
+            <p>Lidar and camera data turned into occupancy maps that a navigation stack can use directly.</p>
+          </li>
+          <li class="panel" data-step="3">
+            <h3>Vehicles that decide for themselves</h3>
+            <p>Behaviour, path and speed planning tested in simulation, from stop signs to following traffic.</p>
           </li>
         </ol>
         <div class="pinned__visual" data-kind="product">
-          <img class="is-on" src="/media/esekf/phase1_2.webp" alt="Position and orientation errors inside their three-sigma bounds with healthy sensors" width="640" height="480" loading="lazy" />
-          <img src="/media/esekf/phase2_1.webp" alt="Estimated trajectory pulled away from ground truth by a lidar miscalibration" width="640" height="480" loading="lazy" />
-          <img src="/media/esekf/phase3_2.webp" alt="Error plots with the uncertainty bounds widening during the sensor dropout" width="640" height="480" loading="lazy" />
+          <img class="is-on" src="/media/monocular-visual-odometry/features.webp" alt="Camera frame with tracked visual features marked across the scene" width="1004" height="736" loading="lazy" />
+          <video muted loop playsinline preload="none" poster="/media/weeding-bot/run-poster.webp" aria-label="Field robot driving a crop row and spraying weeds"><source src="/media/weeding-bot/run.mp4" type="video/mp4" /></video>
+          <video muted loop playsinline preload="none" poster="/media/occupancy-grid-mapping/occupancy-grid-belief-map-poster.webp" aria-label="Occupancy grid map building up from lidar scans"><source src="/media/occupancy-grid-mapping/occupancy-grid-belief-map.mp4" type="video/mp4" /></video>
+          <video muted loop playsinline preload="none" poster="/media/motion-planning-carla/run-poster.webp" aria-label="Simulated car stopping at a stop sign and pulling away"><source src="/media/motion-planning-carla/run.mp4" type="video/mp4" /></video>
         </div>
       </div>
-      <p class="case__more"><a class="link" href="/projects/esekf-imu-gnss-lidar/">Read the full case</a></p>
     </div>
   </section>
 
   <section id="work" class="work" aria-labelledby="work-h">
     <div class="container">
       <div class="head-split">
-        <h2 id="work-h">The work, with the code</h2>
-        <p class="lead">Each project opens with its method, results and video.</p>
+        <h2 id="work-h">Selected work</h2>
+        <p class="lead">Case studies in localization, mapping, perception and planning.</p>
       </div>
       <ul class="index" role="list">
         {projects.map((p, i) => (
@@ -161,14 +165,17 @@ const jsonld = [
   <script>
     const root = document.querySelector('[data-pinned]');
     if (root) {
-      const imgs = root.querySelectorAll('.pinned__visual img');
-      const io = new IntersectionObserver((es) => {
-        es.forEach((e) => {
-          if (!e.isIntersecting) return;
-          const n = Number((e.target as HTMLElement).dataset.step);
-          imgs.forEach((im, i) => im.classList.toggle('is-on', i === n));
-          root.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('is-on', i === n));
+      const media = root.querySelectorAll<HTMLElement>('.pinned__visual > *');
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const show = (n: number) => {
+        media.forEach((m, i) => {
+          m.classList.toggle('is-on', i === n);
+          if (m instanceof HTMLVideoElement) { if (i === n && !still) m.play().catch(() => {}); else m.pause(); }
         });
+        root.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('is-on', i === n));
+      };
+      const io = new IntersectionObserver((es) => {
+        es.forEach((e) => { if (e.isIntersecting) show(Number((e.target as HTMLElement).dataset.step)); });
       }, { rootMargin: '-45% 0px -45% 0px' });
       root.querySelectorAll('.panel').forEach((p) => io.observe(p));
       root.classList.add('is-js');

@@ -1,63 +1,65 @@
 ---
-import traj from '../data_trajectory.json';
-// Real output of the ES-EKF in github.com/NekSfyris/ESEKF_IMU_GNSS_Lidar (dataset pt3, sensor dropout),
-// re-run on 2026-11-29. Ground truth is ink, the filter's estimate is tangerine.
-// The route sits top-left on the sheet so the notebook card can rest bottom-right without covering it.
-const K = 0.7, OX = 4, OY = -14;
-const T = (x: number, y: number) => [+(OX + x * K).toFixed(1), +(OY + y * K).toFixed(1)];
-const [dx, dy] = T(...(traj.dropStart as [number, number]));
-const [wx, wy] = T(...(traj.worst as [number, number]));
-const [sx, sy] = T(...(traj.start as [number, number]));
-const fixes = traj.fixes.map((f) => { const [x, y] = T(f.x, f.y); return { t: f.t, x, y }; });
+import m from '../data_mission.json';
+// An illustrative coordinated mission on a generated survey map: a ground robot (UGV) and a drone (UAV).
+// The UGV route is the shape of a real recorded drive; the UAV flies a survey pattern. No metrics are claimed.
+const [rx, ry] = m.robot;
+const [bx, by] = m.start;
+const [gx, gy] = m.goal;
+const uavDone = 'M36 350 C160 470 340 460 380 330 C400 280 440 270 470 270 L610 270 L610 230 L470 230 L470 190 L540 190';
+const uavNext = 'M540 190 L610 190 L610 150 L470 150 L470 110 L610 110 C560 60 460 50 412 68';
+const [ux, uy] = [540, 190];
 ---
-<figure class="map" aria-labelledby="map-cap">
+<figure class="map" aria-label="Illustrative map of a coordinated mission: a ground robot and a drone survey the same area without GNSS and meet at a rendezvous point">
   <div class="map__sheet">
     <canvas class="map__land" width="640" height="560" aria-hidden="true"></canvas>
-    <svg class="map__route" viewBox="0 0 640 560" role="img" aria-label="Map of a vehicle's ground-truth path and the Kalman filter's estimate, which drifts after GNSS and lidar drop out at 41.2 seconds">
-      <g transform={`translate(${OX} ${OY}) scale(${K})`}>
-        <path class="route route--gt" d={traj.gt} pathLength="1" vector-effect="non-scaling-stroke" />
-        <path class="route route--est" d={traj.est} pathLength="1" vector-effect="non-scaling-stroke" />
-      </g>
+    <svg class="map__route" viewBox="0 0 640 560" aria-hidden="true">
+      <path class="route route--next" d={m.ugvNext} />
+      <path class="route route--next" d={uavNext} />
+      <path class="route route--done" d={m.ugvDone} pathLength="1" />
+      <path class="route route--done route--air" d={uavDone} pathLength="1" />
       <g class="pins">
-        <g class="pin" style="--i:0" transform={`translate(${sx} ${sy})`}>
-          <rect class="pin__sq" x="-6" y="-6" width="12" height="12" />
-        </g>
-        {fixes.map((f, i) => (
-          <g class="pin" style={`--i:${i + 1}`} transform={`translate(${f.x} ${f.y})`}>
-            <circle class="pin__disc" r="6.5" />
-            <g class="tag" transform="translate(12 -11)">
-              <rect width="96" height="22" rx="3" />
-              <text x="8" y="15">GNSS {f.t.toFixed(1)} s</text>
-            </g>
-          </g>
+        {m.fixes.slice(1).map((f, i) => (
+          <g class="pin" style={`--i:${i + 1}`} transform={`translate(${f[0]} ${f[1]})`}><circle class="pin__disc" r="5" /></g>
         ))}
-        <g class="pin pin--open" style="--i:5" transform={`translate(${dx} ${dy})`}>
-          <path class="pin__tri" d="M0 -9 L8 6 L-8 6 Z" />
-          <g class="tag tag--open" transform="translate(-126 -12)">
-            <rect width="114" height="22" rx="3" />
-            <text x="8" y="15">Dropout 41.2 s</text>
-          </g>
+        <g class="pin" style="--i:0" transform={`translate(${bx} ${by})`}>
+          <rect class="pin__sq" x="-6" y="-6" width="12" height="12" />
+          <g class="tag" transform="translate(12 -11)"><rect width="46" height="22" rx="3" /><text x="8" y="15">Base</text></g>
         </g>
-        <g class="pin" style="--i:6" transform={`translate(${wx} ${wy})`}>
-          <circle class="pin__ring" r="9" />
+        <g class="pin" style="--i:4" transform={`translate(${gx} ${gy})`}>
+          <circle class="pin__ring" r="10" />
+          <g class="tag" transform="translate(-112 -11)"><rect width="98" height="22" rx="3" /><text x="8" y="15">Rendezvous</text></g>
         </g>
+        <g class="bot" style="--i:5" transform={`translate(${rx} ${ry}) rotate(${m.heading + 90})`}>
+          <rect class="bot__wheel" x="-12" y="-8" width="5" height="16" rx="2.5" />
+          <rect class="bot__wheel" x="7" y="-8" width="5" height="16" rx="2.5" />
+          <rect class="bot__body" x="-7" y="-11" width="14" height="22" rx="4.5" />
+          <circle class="bot__eye" cx="0" cy="-5" r="2.6" />
+        </g>
+        <g class="tag tag--bot pin" style="--i:6" transform={`translate(${rx - 66} ${ry - 11})`}><rect width="46" height="22" rx="3" /><text x="8" y="15">UGV</text></g>
+        <g class="bot" style="--i:7" transform={`translate(${ux} ${uy})`}>
+          <path class="bot__arm" d="M-11 -11 L11 11 M11 -11 L-11 11" />
+          <circle class="bot__rotor" cx="-11" cy="-11" r="6.5" />
+          <circle class="bot__rotor" cx="11" cy="-11" r="6.5" />
+          <circle class="bot__rotor" cx="-11" cy="11" r="6.5" />
+          <circle class="bot__rotor" cx="11" cy="11" r="6.5" />
+          <rect class="bot__body" x="-5.5" y="-5.5" width="11" height="11" rx="3" />
+        </g>
+        <g class="tag tag--bot pin" style="--i:8" transform={`translate(${ux - 23} ${uy - 44})`}><rect width="46" height="22" rx="3" /><text x="8" y="15">UAV</text></g>
       </g>
     </svg>
   </div>
-  <div class="entry" aria-label="Sensor dropout record">
+  <div class="entry" aria-label="Mission record">
     <div class="entry__head">
-      <span>Sensor dropout</span>
-      <span class="entry__time num">41.2 s</span>
+      <span>Coordinated survey</span>
+      <span class="entry__time">2 robots</span>
     </div>
     <dl class="entry__cells notebook">
-      <div><dt>GNSS lost</dt><dd class="num">7.0 s</dd></div>
-      <div><dt>Lidar lost</dt><dd class="num">5.6 s</dd></div>
-      <div><dt>RMS error before</dt><dd class="num">0.33 m</dd></div>
-      <div><dt>Worst error</dt><dd class="num">{traj.worstErr} m</dd></div>
+      <div><dt>UGV</dt><dd>Lidar, IMU</dd></div>
+      <div><dt>UAV</dt><dd>Camera, IMU</dd></div>
+      <div><dt>GNSS</dt><dd>Denied</dd></div>
+      <div><dt>Shared map</dt><dd>Merged</dd></div>
     </dl>
-    <a class="entry__foot" href="/projects/esekf-imu-gnss-lidar/">Read the case</a>
   </div>
-  <figcaption id="map-cap">My error-state Kalman filter on a recorded drive: ground truth in ink, the estimate in orange.</figcaption>
 </figure>
 
 <script>
@@ -71,7 +73,6 @@ const fixes = traj.fixes.map((f) => { const [x, y] = T(f.x, f.y); return { t: f.
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     ctx.scale(dpr, dpr);
-    // seeded value noise
     let s = 20261129;
     const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
     const G = 12, grid: number[][] = [];
@@ -108,9 +109,6 @@ const fixes = traj.fixes.map((f) => { const [x, y] = T(f.x, f.y); return { t: f.
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
-    // water: a slate stream across the lower corner
-    ctx.strokeStyle = col('--color-water'); ctx.lineWidth = 2.2;
-    ctx.beginPath(); ctx.moveTo(-10, 430); ctx.bezierCurveTo(160, 380, 300, 560, 470, 500); ctx.bezierCurveTo(560, 470, 600, 540, 660, 520); ctx.stroke();
     // hedges: dotted field boundaries
     ctx.strokeStyle = col('--color-hedge'); ctx.lineWidth = 1.6; ctx.setLineDash([1.5, 4]);
     ctx.beginPath(); ctx.moveTo(20, 40); ctx.lineTo(620, 28); ctx.moveTo(330, 34); ctx.lineTo(352, 540); ctx.moveTo(24, 300); ctx.lineTo(628, 286); ctx.stroke();
@@ -121,8 +119,8 @@ const fixes = traj.fixes.map((f) => { const [x, y] = T(f.x, f.y); return { t: f.
     ctx.globalAlpha = 0.08; ctx.fillRect(W / 2, 0, 1, H); ctx.fillRect(0, H / 2, W, 1);
     ctx.globalAlpha = 1;
   }
-  const c = document.querySelector<HTMLCanvasElement>('.map__land');
   document.documentElement.classList.add('js');
+  const c = document.querySelector<HTMLCanvasElement>('.map__land');
   if (c) {
     draw(c);
     const fig = c.closest('.map');
