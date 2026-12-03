@@ -90,7 +90,7 @@ const jsonld = [
           </li>
         </ol>
         <div class="pinned__visual" data-kind="product">
-          <img class="is-on" src="/media/monocular-visual-odometry/features.webp" alt="Camera frame with tracked visual features marked across the scene" width="1004" height="736" loading="lazy" />
+          <video class="is-on" muted loop playsinline preload="none" poster="/media/hybrid-visual-slam/amphitheater-poster.webp" aria-label="Visual SLAM running live on a walking robot, tracking features and building a map"><source src="/media/hybrid-visual-slam/amphitheater.mp4" type="video/mp4" /></video>
           <video muted loop playsinline preload="none" poster="/media/weeding-bot/run-poster.webp" aria-label="Field robot driving a crop row and spraying weeds"><source src="/media/weeding-bot/run.mp4" type="video/mp4" /></video>
           <video muted loop playsinline preload="none" poster="/media/occupancy-grid-mapping/occupancy-grid-belief-map-poster.webp" aria-label="Occupancy grid map building up from lidar scans"><source src="/media/occupancy-grid-mapping/occupancy-grid-belief-map.mp4" type="video/mp4" /></video>
           <video muted loop playsinline preload="none" poster="/media/motion-planning-carla/run-poster.webp" aria-label="Simulated car stopping at a stop sign and pulling away"><source src="/media/motion-planning-carla/run.mp4" type="video/mp4" /></video>
@@ -117,13 +117,6 @@ const jsonld = [
             </a>
           </li>
         ))}
-        <li class="index__row index__row--soon">
-          <div class="index__link">
-            <span class="index__thumb"><span class="index__mark">Visual SLAM</span></span>
-            <span class="index__title">Hybrid visual SLAM, my thesis</span>
-            <span class="index__area">Write-up coming soon</span>
-          </div>
-        </li>
       </ul>
     </div>
   </section>
