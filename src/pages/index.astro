@@ -1,4 +1,5 @@
 ---
+import Mark from '../components/Mark.astro';
 import Base from '../layouts/Base.astro';
 import HeroMap from '../components/HeroMap.astro';
 import { getCollection } from 'astro:content';
@@ -53,8 +54,19 @@ const jsonld = [
   <section class="hero">
     <div class="container hero__grid">
       <div class="hero__text">
-        <h1>Robots that know where they are.</h1>
-        <p class="lead">I build localization, perception and planning for drones and ground robots.</p>
+        {site.photo && (
+          <div class="intro">
+            <img class="intro__photo" src={site.photo} alt={`Portrait of ${site.name}`} width="72" height="72" />
+            <p class="intro__who"><strong>{site.name}</strong><span>{site.role}</span></p>
+          </div>
+        )}
+        <h1>Field-ready autonomy for drones and ground robots.</h1>
+        <p class="lead">Lead robotics engineer, taking autonomy from simulation to field trials.</p>
+        <dl class="intro__facts">
+          <div><dt>Focus</dt><dd>GNSS-denied navigation, visual SLAM, perception and planning</dd></div>
+          <div><dt>Stack</dt><dd>C++, Python and ROS, on real hardware</dd></div>
+          <div><dt>You get</dt><dd>Tested code, clear documentation and a proper handover</dd></div>
+        </dl>
         <div class="actions">
           <a class="btn btn--primary" href={contactHref}>Email me about a project</a>
           <a class="btn" href="#work">See the work</a>
@@ -105,15 +117,14 @@ const jsonld = [
         <h2 id="work-h">Selected work</h2>
         <p class="lead">Case studies in localization, mapping, perception and planning.</p>
       </div>
-      <ul class="index" role="list">
-        {projects.map((p, i) => (
-          <li class:list={['index__row', { 'index__row--lead': i === 0 }]}>
-            <a class="index__link" href={`/projects/${p.id}/`}>
-              <span class="index__thumb" data-kind="product">
-                {p.data.cover ? <img src={p.data.cover} alt="" width="320" height="200" loading="lazy" /> : <span class="index__mark">{p.data.area}</span>}
+      <ul class="cards" role="list">
+        {projects.map((p) => (
+          <li>
+            <a class="card" href={`/projects/${p.id}/`}>
+              <span class="card__thumb">
+                {p.data.cover ? <img src={p.data.cover} alt="" width="640" height="400" loading="lazy" /> : <span class="card__blank"><Mark size={44} /></span>}
               </span>
-              <span class="index__title">{p.data.title}</span>
-              <span class="index__area">{p.data.area}</span>
+              <span class="card__title">{p.data.title}</span>
             </a>
           </li>
         ))}

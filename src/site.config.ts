@@ -2,7 +2,10 @@
 export const site = {
   name: 'Nektarios Sfyris',
   // Used in the footer and search results. Change freely, e.g. 'Robotics expert'.
-  role: 'Robotics Engineer',
+  role: 'Robotics & autonomy consultant',
+  // Your portrait for the top of the home page, e.g. '/media/me.jpg' in public/media.
+  // A square photo of at least 400 by 400 pixels works best. Leave empty to hide it.
+  photo: '',
   url: 'https://neksfyris.github.io',
   linkedin: 'https://www.linkedin.com/in/neksfyris/',
   github: 'https://github.com/NekSfyris',
