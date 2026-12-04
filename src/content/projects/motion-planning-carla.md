@@ -9,6 +9,7 @@ order: 1
 cover: "/media/motion-planning-carla/run-poster.webp"
 coverAlt: "Simulated car driving in CARLA with live speed, throttle, brake and steering plots"
 coverKind: "video"
+coverVideo: "/media/motion-planning-carla/card.mp4"
 published: 2026-11-29
 ---
 

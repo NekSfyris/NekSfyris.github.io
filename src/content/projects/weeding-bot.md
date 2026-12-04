@@ -9,6 +9,7 @@ credits: "Runs on the Thorvald simulation and field world from the University of
 cover: "/media/weeding-bot/run-poster.webp"
 coverAlt: "Thorvald robot in a simulated field spraying weeds between crop rows"
 coverKind: "video"
+coverVideo: "/media/weeding-bot/card.mp4"
 published: 2026-11-29
 ---
 

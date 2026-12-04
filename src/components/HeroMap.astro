@@ -117,10 +117,6 @@ const [ux, uy] = [540, 190];
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
-    // hedges: dotted field boundaries
-    ctx.strokeStyle = col('--color-hedge'); ctx.lineWidth = 1.6; ctx.setLineDash([1.5, 4]);
-    ctx.beginPath(); ctx.moveTo(20, 40); ctx.lineTo(620, 28); ctx.moveTo(330, 34); ctx.lineTo(352, 540); ctx.moveTo(24, 300); ctx.lineTo(628, 286); ctx.stroke();
-    ctx.setLineDash([]);
     // paper grain and two fold creases, on the map only
     ctx.globalAlpha = 0.05; ctx.fillStyle = col('--color-ink');
     for (let n = 0; n < 2600; n++) ctx.fillRect(rnd() * W, rnd() * H, 1, 1);

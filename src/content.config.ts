@@ -14,6 +14,7 @@ const projects = defineCollection({
     cover: z.string().default(""), // path under /public, empty for none
     coverAlt: z.string().default(""),
     coverKind: z.enum(['image', 'video']).default('image'),
+    coverVideo: z.string().default(""), // short looping clip for the home grid, empty for none
     published: z.coerce.date(),
     draft: z.boolean().default(false),
   }),

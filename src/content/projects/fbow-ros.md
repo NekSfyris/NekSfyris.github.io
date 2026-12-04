@@ -5,8 +5,8 @@ area: "Visual SLAM"
 stack: ["C++", "ROS", "OpenCV", "FBoW", "Intel RealSense D435"]
 repo: "https://github.com/NekSfyris/fbow_ros"
 order: 8
-cover: ""
-coverAlt: ""
+cover: "/media/fbow-ros/place-recognition.webp"
+coverAlt: "Diagram of a robot driving a loop. The current camera view shares visual words with an earlier keyframe, so the place is recognised as seen before"
 published: 2026-11-29
 ---
 

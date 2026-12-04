@@ -8,6 +8,7 @@ order: 0
 cover: "/media/hybrid-visual-slam/amphitheater-poster.webp"
 coverAlt: "Live SLAM views from the NAO robot, with the camera frame, the keyframe map and the DSO trajectory"
 coverKind: "video"
+coverVideo: "/media/hybrid-visual-slam/card.mp4"
 published: 2026-12-03
 credits: "Built on LCSD-SLAM by S. H. Lee and J. Civera, which couples DSO and ORB-SLAM2. Diploma thesis, Technical University of Crete, 2019."
 ---

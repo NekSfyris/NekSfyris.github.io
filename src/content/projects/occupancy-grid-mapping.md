@@ -9,6 +9,7 @@ order: 6
 cover: "/media/occupancy-grid-mapping/occupancy-grid-belief-map-poster.webp"
 coverAlt: "Occupancy grid belief map converging toward the true map"
 coverKind: "video"
+coverVideo: "/media/occupancy-grid-mapping/card.mp4"
 published: 2026-11-29
 ---
 

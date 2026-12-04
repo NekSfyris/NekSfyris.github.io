@@ -63,9 +63,9 @@ const jsonld = [
         <h1>Field-ready autonomy for drones and ground robots.</h1>
         <p class="lead">Lead robotics engineer, taking autonomy from simulation to field trials.</p>
         <dl class="intro__facts">
-          <div><dt>Focus</dt><dd>GNSS-denied navigation, visual SLAM, perception and planning</dd></div>
-          <div><dt>Stack</dt><dd>C++, Python and ROS, on real hardware</dd></div>
-          <div><dt>You get</dt><dd>Tested code, clear documentation and a proper handover</dd></div>
+          <div><dt>Focus</dt><dd>GNSS-denied navigation, SLAM, perception, global and local planning, state estimation and localization, low-level robot control</dd></div>
+          <div><dt>Stack</dt><dd>C++, Python and ROS/ROS2, on real hardware</dd></div>
+          <div><dt>You get</dt><dd>Deep expertise, direction and working robotic systems, from someone with over 10 years of experience in robotics across Defence, Nuclear and Agriculture</dd></div>
         </dl>
         <div class="actions">
           <a class="btn btn--primary" href={contactHref}>Email me about a project</a>
@@ -115,14 +115,15 @@ const jsonld = [
     <div class="container">
       <div class="head-split">
         <h2 id="work-h">Selected work</h2>
-        <p class="lead">Case studies in localization, mapping, perception and planning.</p>
       </div>
       <ul class="cards" role="list">
         {projects.map((p) => (
           <li>
             <a class="card" href={`/projects/${p.id}/`}>
               <span class="card__thumb">
-                {p.data.cover ? <img src={p.data.cover} alt="" width="640" height="400" loading="lazy" /> : <span class="card__blank"><Mark size={44} /></span>}
+                {p.data.coverVideo
+                  ? <video muted loop playsinline preload="none" poster={p.data.cover} width="640" height="400" aria-hidden="true" data-card-video><source src={p.data.coverVideo} type="video/mp4" /></video>
+                  : p.data.cover ? <img src={p.data.cover} alt="" width="640" height="400" loading="lazy" /> : <span class="card__blank"><Mark size={44} /></span>}
               </span>
               <span class="card__title">{p.data.title}</span>
             </a>
@@ -184,5 +185,15 @@ const jsonld = [
       root.querySelectorAll('.panel').forEach((p) => io.observe(p));
       root.classList.add('is-js');
     }
-  </script>
+  
+  // Work grid clips play only while on screen, and not at all for reduced motion
+  const clips = document.querySelectorAll<HTMLVideoElement>('[data-card-video]');
+  if (clips.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target as HTMLVideoElement;
+      e.isIntersecting ? v.play().catch(() => {}) : v.pause();
+    }), { rootMargin: '120px' });
+    clips.forEach((v) => seen.observe(v));
+  }
+</script>
 </Base>

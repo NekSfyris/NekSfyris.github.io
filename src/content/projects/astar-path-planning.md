@@ -8,6 +8,7 @@ order: 9
 cover: "/media/astar-path-planning/run-poster.webp"
 coverAlt: "Grid with obstacles and an A* path being searched"
 coverKind: "video"
+coverVideo: "/media/astar-path-planning/card.mp4"
 published: 2026-11-29
 ---
 
