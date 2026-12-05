@@ -13,7 +13,7 @@ published: 2026-11-29
 
 Cameras are cheap, light and everywhere, which makes them the natural sensor for drones and small robots. Visual odometry turns a sequence of images into motion.
 
-## What I built
+## System design
 
 - **Features.** Keypoints and descriptors extracted from each frame. I compared ORB and SURF.
 - **Matching.** Matches between consecutive frames, with brute-force and FLANN matchers compared. A distance threshold rejects weak matches before they can corrupt the estimate.
@@ -28,6 +28,6 @@ Cameras are cheap, light and everywhere, which makes them the natural sensor for
   <figcaption>Features tracked between frames (left) and the recovered camera trajectory (right).</figcaption>
 </figure>
 
-## Where this applies
+## Applications
 
 This is the front end of every visual SLAM system, the topic of my thesis. It is also a fallback when GNSS is unavailable: indoor drones, inspection robots and vehicles in urban canyons.

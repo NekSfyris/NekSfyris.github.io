@@ -15,7 +15,7 @@ published: 2026-11-29
 
 Spraying only the weeds, not the whole field, cuts herbicide use and cost. That only works if a robot can drive the rows on its own, tell weeds from crops, and hit each weed accurately. This project does all three, in simulation, on the Thorvald agricultural robot.
 
-## What I built
+## System design
 
 A set of ROS nodes on top of the Thorvald simulation.
 
@@ -43,6 +43,6 @@ A set of ROS nodes on top of the Thorvald simulation.
   <figcaption>The trail of sprayed points behind the robot.</figcaption>
 </figure>
 
-## Where this applies
+## Applications
 
 Precision spraying, mechanical weeding and crop scouting. The same structure of localize, drive the rows, detect and act fits most row-crop and greenhouse robots. For a real deployment, the colour thresholds would be replaced by a learned detector trained on the client’s own crops.

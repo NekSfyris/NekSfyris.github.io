@@ -52,6 +52,7 @@ const contactHref = '/#contact';
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+    {site.goatcounter && <script is:inline async data-goatcounter={`https://${site.goatcounter}.goatcounter.com/count`} src="//gc.zgo.at/count.js"></script>}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -62,6 +63,7 @@ const contactHref = '/#contact';
           <ul class="nav__links">
             <li><a href="/#work">Work</a></li>
             <li><a href="/#services">Services</a></li>
+            <li><a href="/#process">Process</a></li>
           </ul>
         </nav>
         <div class="nav__actions">
@@ -77,11 +79,34 @@ const contactHref = '/#contact';
       <slot />
     </main>
     <footer class="footer">
-      <div class="container footer__in">
-        <p class="footer__colophon">
-          <a class="wordmark" href="/">{site.name}</a>. Real-world robotics applications: GNSS-denied navigation, visual SLAM, state estimation, perception and motion planning for drones and ground robots.
-          Find me on <Ext href={site.linkedin}>LinkedIn</Ext>, and my work on <Ext href={site.github}>GitHub</Ext>.
-        </p>
+      <div class="container">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a class="wordmark" href="/"><Mark size={30} />{site.name}</a>
+            <p>Real-world robotics applications: GNSS-denied navigation, visual SLAM, state estimation, perception and motion planning for drones and ground robots.</p>
+          </div>
+          <nav class="footer__col" aria-label="Footer">
+            <h2>Site</h2>
+            <ul role="list">
+              <li><a href="/#work">Work</a></li>
+              <li><a href="/#services">Services</a></li>
+              <li><a href="/#process">Process</a></li>
+              <li><a href={contactHref}>Contact</a></li>
+            </ul>
+          </nav>
+          <div class="footer__col">
+            <h2>Connect</h2>
+            <ul role="list">
+              <li><Ext href={site.linkedin}>LinkedIn</Ext></li>
+              <li><Ext href={site.github}>GitHub</Ext></li>
+              <li><a href={contactHref}>Email</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          <p><a href="/privacy/">Privacy</a></p>
+        </div>
       </div>
     </footer>
   </body>

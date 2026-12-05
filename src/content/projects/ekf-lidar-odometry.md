@@ -13,7 +13,7 @@ published: 2026-11-29
 
 This is the classic localization set-up for a wheeled robot in a mapped space. Wheel odometry gives smooth motion but drifts without limit. A 2D lidar sees landmarks whose positions are known. An extended Kalman filter combines the two.
 
-## What I built
+## System design
 
 - **Motion model.** A unicycle model driven by measured forward and angular velocity. I derived its Jacobians with respect to both the state and the input noise.
 - **Measurement model.** The range and bearing from the lidar to each landmark centre, accounting for the sensor’s offset from the robot’s centre. Bearings are wrapped to ±π so the update never jumps by a full turn.
@@ -27,6 +27,6 @@ This is the classic localization set-up for a wheeled robot in a mapped space. W
   <figcaption>The estimated path (left) against ground truth (right): the figure-eight and the heading history match.</figcaption>
 </figure>
 
-## Where this applies
+## Applications
 
 Warehouse AMRs, lawn and agricultural robots on known plots, and any indoor platform with fiducials or mapped features. The same structure carries over to UWB beacons, AprilTags or reflectors.

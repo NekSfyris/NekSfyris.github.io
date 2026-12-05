@@ -15,7 +15,7 @@ published: 2026-11-29
 
 Perception and localization tell a vehicle what is around it. Planning decides what to do about it. This project runs the whole decision chain in closed loop in the CARLA simulator.
 
-## What I built
+## System design
 
 - **Behaviour planner.** A state machine that switches between lane following, decelerating to a stop, and staying stopped. It looks ahead for stop lines and for a lead vehicle to follow.
 - **Local planner.** A set of candidate paths to goal points offset across the lane. Each one is a cubic spiral found by constrained optimization with SciPy.
@@ -36,6 +36,6 @@ Perception and localization tell a vehicle what is around it. Planning decides w
   <figcaption>Following the lead vehicle (left), and the full route with the start, the lead car and the stop sign (right).</figcaption>
 </figure>
 
-## Where this applies
+## Applications
 
 The same layering of behaviour, local path and speed carries over to delivery robots, agricultural vehicles working along rows, and autonomous yard tractors.

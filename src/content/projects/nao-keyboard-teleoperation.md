@@ -19,13 +19,13 @@ Every robot needs a reliable manual mode for testing, demos and recovery. This p
   <figcaption>NAO walking on the lab’s robot football pitch.</figcaption>
 </figure>
 
-## What I built
+## System design
 
 - **Base motion.** Forward, sideways and turning velocity commands published to `/cmd_vel`, with adjustable linear and angular scales.
 - **Head motion.** Head yaw and pitch sent as joint-angle commands through `naoqi_driver`, in small steps for precise aiming.
 - **A speech channel** for making the robot talk from the same tool.
 - **Standard ROS packaging**, so it runs next to the robot’s driver with one launch file.
 
-## Where this applies
+## Applications
 
 Human-robot interaction research, demos and quick hardware checks. The same pattern of one safe, simple manual interface over the robot’s own drivers is worth having on any platform before autonomy is switched on.

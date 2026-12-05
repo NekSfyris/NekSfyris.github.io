@@ -15,7 +15,7 @@ published: 2026-11-29
 
 Before a robot can plan, it needs to know which space is free. An occupancy grid splits the world into cells and keeps, for each one, a belief that it is occupied.
 
-## What I built
+## System design
 
 - **Simulated lidar.** Range measurements generated from a moving vehicle against a known map, so every result can be checked against ground truth.
 - **Inverse scanner model.** Each beam marks cells as likely free (in front of the return), likely occupied (at the return) or unknown (beyond it or outside the beam).
@@ -30,6 +30,6 @@ Before a robot can plan, it needs to know which space is free. An occupancy grid
   <figcaption>Ground truth, the beliefs from a single scan, and the accumulated occupancy grid converging toward the true map.</figcaption>
 </figure>
 
-## Where this applies
+## Applications
 
 Costmaps for navigation stacks such as ROS 2 Nav2, obstacle maps for agricultural and warehouse robots, and the local maps a drone uses for avoidance.

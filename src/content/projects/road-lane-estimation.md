@@ -13,7 +13,7 @@ published: 2026-11-29
 
 A neural network’s segmentation tells you which pixels are road. A vehicle needs to know where the road is in metres. This project bridges the two.
 
-## What I built
+## System design
 
 - **Pixels to 3D.** Each pixel’s x and y in the camera frame, computed from the depth map and the camera calibration matrix.
 - **Ground plane.** A plane fitted with RANSAC to the 3D points labelled as road. RANSAC keeps the fit robust to the segmentation’s mistakes.
@@ -29,6 +29,6 @@ A neural network’s segmentation tells you which pixels are road. A vehicle nee
   <figcaption>Drivable space, lane boundaries, and the distance to each car ahead.</figcaption>
 </figure>
 
-## Where this applies
+## Applications
 
 Camera-first perception for robots that drive on roads, paths or crop rows, wherever a full lidar is too costly and the camera has to provide geometry as well as labels.

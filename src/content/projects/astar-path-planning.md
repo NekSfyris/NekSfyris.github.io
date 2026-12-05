@@ -14,7 +14,7 @@ published: 2026-11-29
 
 A* is the workhorse of grid planning, and the best way to understand its behaviour is to watch it. This is a small interactive tool for exactly that.
 
-## What I built
+## System design
 
 - **A grid world** in C++ with SDL2 rendering. You place obstacles, a start and a goal.
 - **A* search** with explicit open and closed lists. Ties in total cost are broken by the heuristic, so the search pushes toward the goal instead of fanning out.
@@ -28,6 +28,6 @@ A* is the workhorse of grid planning, and the best way to understand its behavio
   <figcaption>A* searching around the obstacles from start to goal.</figcaption>
 </figure>
 
-## Where this applies
+## Applications
 
 Global planners for mobile robots, and a teaching and debugging aid. Seeing how a heuristic and its tie-breaking shape the search makes tuning a production planner much faster.

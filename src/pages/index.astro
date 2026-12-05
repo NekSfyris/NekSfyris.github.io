@@ -76,36 +76,48 @@ const jsonld = [
     </div>
   </section>
 
-  <section class="case" aria-labelledby="case-h">
+  <section id="process" class="case" aria-labelledby="case-h">
     <div class="container">
       <div class="head-split">
-        <h2 id="case-h">Where I can help</h2>
-        <p class="lead">Four problems I solve, and what the result looks like.</p>
+        <h2 id="case-h">How a project runs</h2>
+        <p class="lead">Four steps, each one signed off before the next begins.</p>
       </div>
       <div class="pinned" data-pinned>
         <ol class="pinned__panels">
           <li class="panel" data-step="0">
-            <h3>Drones that fly without GNSS</h3>
-            <p>Under bridges, indoors or near jamming, a drone still needs a position it can trust. I build the sensor fusion and visual tracking that give it one.</p>
+            <h3><span class="panel__num" aria-hidden="true">1</span>Scope and success criteria</h3>
+            <p>We agree what the robot must do, where it will work and how success is measured. Those tests become the finish line.</p>
           </li>
           <li class="panel" data-step="1">
-            <h3>Field robots that work the rows</h3>
-            <p>Localization, row-following navigation and detection, so the robot treats each plant and not the whole field.</p>
+            <h3><span class="panel__num" aria-hidden="true">2</span>Build and prove in simulation</h3>
+            <p>The software is developed in Gazebo or Isaac Sim and run against the agreed tests before any hardware time is spent.</p>
           </li>
           <li class="panel" data-step="2">
-            <h3>Maps a robot can plan on</h3>
-            <p>Lidar and camera data turned into occupancy maps that a navigation stack can use directly.</p>
+            <h3><span class="panel__num" aria-hidden="true">3</span>Integrate and test on hardware</h3>
+            <p>On your robot and in your environment. Field trials repeat the same tests, with results logged after every session.</p>
           </li>
           <li class="panel" data-step="3">
-            <h3>Vehicles that decide for themselves</h3>
-            <p>Behaviour, path and speed planning tested in simulation, from stop signs to following traffic.</p>
+            <h3><span class="panel__num" aria-hidden="true">4</span>Handover and report</h3>
+            <p>Code, documentation and an acceptance report in your repository, with a walkthrough so your team owns the system.</p>
           </li>
         </ol>
-        <div class="pinned__visual" data-kind="product">
-          <video class="is-on" muted loop playsinline preload="none" poster="/media/hybrid-visual-slam/amphitheater-poster.webp" aria-label="Visual SLAM running live on a walking robot, tracking features and building a map"><source src="/media/hybrid-visual-slam/amphitheater.mp4" type="video/mp4" /></video>
-          <video muted loop playsinline preload="none" poster="/media/weeding-bot/run-poster.webp" aria-label="Field robot driving a crop row and spraying weeds"><source src="/media/weeding-bot/run.mp4" type="video/mp4" /></video>
-          <video muted loop playsinline preload="none" poster="/media/occupancy-grid-mapping/occupancy-grid-belief-map-poster.webp" aria-label="Occupancy grid map building up from lidar scans"><source src="/media/occupancy-grid-mapping/occupancy-grid-belief-map.mp4" type="video/mp4" /></video>
-          <video muted loop playsinline preload="none" poster="/media/motion-planning-carla/run-poster.webp" aria-label="Simulated car stopping at a stop sign and pulling away"><source src="/media/motion-planning-carla/run.mp4" type="video/mp4" /></video>
+        <div class="pinned__visual">
+          <div class="pv is-on">
+            <img src="/media/process/scope.webp" alt="A technical scope sheet listing platform, sensors and environment, with success criteria and how each one is verified" width="1280" height="800" loading="lazy" />
+            <span class="pv__num" aria-hidden="true">1<small>/ 4</small></span>
+          </div>
+          <div class="pv">
+            <video muted loop playsinline preload="none" poster="/media/weeding-bot/run-poster.webp" aria-label="A field robot driving crop rows in a Gazebo simulation"><source src="/media/weeding-bot/run.mp4" type="video/mp4" /></video>
+            <span class="pv__num" aria-hidden="true">2<small>/ 4</small></span>
+          </div>
+          <div class="pv">
+            <video muted loop playsinline preload="none" poster="/media/hybrid-visual-slam/amphitheater-poster.webp" aria-label="Visual SLAM running live on a walking robot outdoors"><source src="/media/hybrid-visual-slam/amphitheater.mp4" type="video/mp4" /></video>
+            <span class="pv__num" aria-hidden="true">3<small>/ 4</small></span>
+          </div>
+          <div class="pv">
+            <img src="/media/process/handover.webp" alt="A handover package with the code repository, an acceptance report with every criterion passed and a walkthrough" width="1280" height="800" loading="lazy" />
+            <span class="pv__num" aria-hidden="true">4<small>/ 4</small></span>
+          </div>
         </div>
       </div>
     </div>
@@ -139,7 +151,7 @@ const jsonld = [
         <h2 id="services-h">What I can build for you</h2>
         <p class="lead">For drones, ground vehicles and field robots, on contract or per project.</p>
         <dl class="services__facts">
-          <div><dt>Works in</dt><dd>C++, Python, ROS, OpenCV, Gazebo, CARLA</dd></div>
+          <div><dt>Works in</dt><dd>C++, Python, ROS/ROS2, Gazebo, Isaac Sim, Docker</dd></div>
         </dl>
       </div>
       <ul class="rows" role="list">
@@ -170,12 +182,13 @@ const jsonld = [
   <script>
     const root = document.querySelector('[data-pinned]');
     if (root) {
-      const media = root.querySelectorAll<HTMLElement>('.pinned__visual > *');
+      const media = root.querySelectorAll<HTMLElement>('.pinned__visual > .pv');
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const show = (n: number) => {
         media.forEach((m, i) => {
           m.classList.toggle('is-on', i === n);
-          if (m instanceof HTMLVideoElement) { if (i === n && !still) m.play().catch(() => {}); else m.pause(); }
+          const v = m.querySelector('video');
+          if (v) { if (i === n && !still) v.play().catch(() => {}); else v.pause(); }
         });
         root.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('is-on', i === n));
       };

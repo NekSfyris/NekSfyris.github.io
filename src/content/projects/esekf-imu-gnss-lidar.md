@@ -13,7 +13,7 @@ published: 2026-11-29
 
 Every autonomous vehicle has to answer one question many times a second: where am I, and how sure am I? This project answers it by fusing three sensors that fail in different ways. The IMU is fast but drifts. GNSS is absolute but slow and easily blocked. Lidar is precise but only as good as its calibration to the rest of the vehicle.
 
-## What I built
+## System design
 
 A full 10-state error-state extended Kalman filter (ES-EKF) for position, velocity and orientation, with orientation held as a quaternion.
 
@@ -43,6 +43,6 @@ I tested it in three scenarios.
 
 I re-ran the dropout case from the repository to get figures for this page. Before the outage, the 3D position error is 0.33 m RMS. GNSS is then lost for 7.0 s and lidar for 5.6 s. On the IMU alone, the error grows to 2.12 m by the end of the ground-truth record.
 
-## Where this applies
+## Applications
 
 Drones flying under bridges or near buildings, ground robots moving between open field and sheds, and vehicles in tunnels all face the same problem. A fusion stack that fails gracefully, and reports its own uncertainty correctly, is what lets the planner above it make safe decisions.

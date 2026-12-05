@@ -15,7 +15,7 @@ credits: "Built on LCSD-SLAM by S. H. Lee and J. Civera, which couples DSO and O
 
 A robot that walks has a hard time knowing where it is. The camera shakes with every step, the light changes from room to room, and a single camera cannot tell how big the world is. This project runs a hybrid visual SLAM system live on the NAO humanoid, using only its head camera, while the robot walks through corridors, labs, stairways and outdoor spaces.
 
-## The approach
+## System design
 
 The system couples two methods that fail in different ways.
 
@@ -29,7 +29,7 @@ DSO tracks every frame and initialises the system. When it marginalizes a keyfra
   <figcaption>DSO tracks and initialises. ORB-SLAM2 maps, closes loops and relocalizes.</figcaption>
 </figure>
 
-## Taking it onto a real robot
+## Hardware integration
 
 The original system only read recorded datasets. Running it on NAO took three pieces of work.
 
@@ -72,6 +72,6 @@ The original system only read recorded datasets. Running it on NAO took three pi
 
 Strong reflections, as in a classroom, could break the coupled map even when tracking held, and a poor initialisation could leave the map at the wrong scale, the usual weakness of a single camera.
 
-## Where this applies
+## Applications
 
 The same problem appears on any robot that has to localize from a camera where GNSS is weak or absent: drones flying indoors or under structures, legged and wheeled robots in warehouses and buildings, and inspection platforms in tunnels and plants. Getting a camera calibrated properly, photometrically as well as geometrically, is often what separates a SLAM demo from a system that works in the field.
