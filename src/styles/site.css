@@ -105,6 +105,9 @@
 
 .head-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: end; margin-bottom: var(--space-2xl); }
 .head-split .lead { color: var(--color-muted); }
+/* The process lead sits centred over the step visuals below it */
+.case .head-split { column-gap: var(--space-3xl); }
+.case .head-split .lead { text-align: center; }
 
 /* ---------- pinned case ---------- */
 .pinned { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: start; }
@@ -225,6 +228,10 @@
 .prose ul, .prose ol { margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-sm); }
 .prose li::marker { color: var(--color-muted); }
 .prose strong { font-weight: 500; color: var(--color-ink); }
+/* Maths in articles. Wide equations scroll on small screens instead of overflowing the page */
+.prose .katex-display { margin: var(--space-sm) 0; padding-block: var(--space-xs); overflow-x: auto; overflow-y: hidden; }
+.prose .katex svg { display: inline; }
+.prose h3 { margin-top: var(--space-lg); }
 .prose code { font-family: var(--font-outlier); font-size: 0.9em; background: var(--color-paper-3); padding: 0 var(--space-2xs); border-radius: 3px; }
 .prose figure { margin: var(--space-lg) 0; display: grid; gap: var(--space-md); }
 .prose figure img, .prose figure video { width: 100%; height: auto; border-radius: var(--radius-card); background: var(--color-sheet); outline: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent); outline-offset: -1px; }
@@ -247,6 +254,7 @@
 @media (max-width: 60rem) {
   .hero { min-height: 0; padding-block: var(--space-xl) var(--space-2xl); }
   .hero__grid, .head-split, .pinned, .services__grid, .contact__grid, .article__close { grid-template-columns: minmax(0, 1fr); }
+  .case .head-split .lead { text-align: start; }
   .footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer__brand { grid-column: 1 / -1; }
   .hero__grid { gap: var(--space-xl); }

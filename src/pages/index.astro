@@ -28,7 +28,7 @@ const jsonld = [
     url: `${site.url}/`,
     image: `${site.url}/og.png`,
     description: site.description,
-    knowsAbout: ['Sensor fusion', 'Kalman filtering', 'GNSS-denied navigation', 'Visual SLAM', 'Visual odometry', 'Perception', 'Motion planning', 'ROS', 'Agricultural robotics', 'Autonomous drones'],
+    knowsAbout: ['Robotics', 'Sensor fusion', 'State estimation', 'Kalman filtering', 'GNSS-denied navigation', 'Visual SLAM', 'Visual odometry', 'Perception', 'Motion planning', 'Path planning', 'Robot control', 'ROS', 'ROS 2', 'Gazebo', 'Isaac Sim', 'Autonomous drones', 'Unmanned ground vehicles', 'Agricultural robotics', 'Defence robotics', 'Nuclear robotics'],
     sameAs: [site.github, site.linkedin].filter(Boolean),
   },
   {
@@ -50,7 +50,7 @@ const jsonld = [
   },
 ];
 ---
-<Base title={`${site.name}, robotics and autonomy consultant: GNSS-denied navigation, SLAM, perception`} description={site.description} jsonld={jsonld}>
+<Base title={`${site.name}, Robotics & Autonomy Consultant | SLAM, ROS 2`} description={site.description} jsonld={jsonld}>
   <section class="hero">
     <div class="container hero__grid">
       <div class="hero__text">
@@ -68,8 +68,8 @@ const jsonld = [
           <div><dt>You get</dt><dd>Deep expertise, direction and working robotic systems, from someone with over 10 years of experience in robotics across Defence, Nuclear and Agriculture</dd></div>
         </dl>
         <div class="actions">
-          <a class="btn btn--primary" href={contactHref}>Email me about a project</a>
-          <a class="btn" href="#work">See the work</a>
+          <a class="btn btn--primary" href={contactHref} data-goatcounter-click="hero-discuss-project">Discuss your robotics project</a>
+          <a class="btn" href="#work">See my work</a>
         </div>
       </div>
       <HeroMap />

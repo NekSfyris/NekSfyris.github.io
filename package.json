@@ -15,6 +15,9 @@
     "@fontsource/red-hat-mono": "^5.3.0",
     "@fontsource/red-hat-text": "^5.3.0",
     "astro": "^7.4.13",
-    "rehype-external-links": "^3.0.0"
+    "katex": "^0.16.47",
+    "rehype-external-links": "^3.0.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
   }
 }

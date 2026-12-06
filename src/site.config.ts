@@ -15,6 +15,10 @@ export const site = {
   // GoatCounter site code for visitor statistics, e.g. 'neksfyris' from neksfyris.goatcounter.com.
   // It uses no cookies, so no cookie banner is needed. Leave empty to turn statistics off.
   goatcounter: '',
+  // Ownership codes from Google Search Console and Bing Webmaster Tools, the "content" value of their
+  // HTML tag verification method. They let you see which searches show your site. Leave empty until you have them.
+  googleVerification: '',
+  bingVerification: '',
   web3formsKey: '5bcc5eb7-a8ea-499c-be06-a21d8bd2ed6c',
   description:
     'Robotics Engineer for hire. Sensor fusion, GNSS-denied localization, visual SLAM, perception and motion planning for drones and ground robots.',

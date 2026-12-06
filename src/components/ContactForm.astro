@@ -86,6 +86,8 @@ const key = site.web3formsKey;
         const json = await res.json().catch(() => ({}));
         if (res.ok && json.success) {
           try { localStorage.setItem(STORE, String(Date.now())); } catch {}
+          // Count a sent message in the visitor statistics, if they are turned on
+          try { (window as any).goatcounter?.count?.({ path: 'contact-form-sent', title: 'Contact form sent', event: true }); } catch {}
           form.reset();
           say('Thank you. Your message has been sent, and I will reply by email.', 'ok');
         } else {
