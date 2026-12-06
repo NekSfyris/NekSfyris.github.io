@@ -17,7 +17,7 @@ export const site = {
   goatcounter: '',
   // Ownership codes from Google Search Console and Bing Webmaster Tools, the "content" value of their
   // HTML tag verification method. They let you see which searches show your site. Leave empty until you have them.
-  googleVerification: '',
+  googleVerification: 'SUT3kmxGJZ1OieE1-bfZlVdHbBc4RLrbaxIYGx2nS3Q',
   bingVerification: '',
   web3formsKey: '5bcc5eb7-a8ea-499c-be06-a21d8bd2ed6c',
   description:
