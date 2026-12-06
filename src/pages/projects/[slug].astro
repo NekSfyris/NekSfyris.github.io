@@ -14,7 +14,7 @@ const { Content } = await render(entry);
 const d = entry.data;
 const url = `${site.url}/projects/${entry.id}/`;
 const contactHref = '/#contact';
-const ogImage = d.cover && d.coverKind === 'image' ? d.cover : '/og.png';
+const ogImage = d.cover && d.coverKind === 'image' ? d.cover : '/og-card.png';
 
 const jsonld = [
   {
@@ -27,7 +27,7 @@ const jsonld = [
     datePublished: d.published.toISOString(),
     dateModified: d.published.toISOString(),
     author: { '@type': 'Person', '@id': `${site.url}/#person`, name: site.name, url: `${site.url}/` },
-    image: new URL(d.cover || '/og.png', site.url).href,
+    image: new URL(d.cover || '/og-card.png', site.url).href,
     keywords: [d.area, ...d.stack].join(', '),
     about: d.area,
     ...(d.repo ? { isBasedOn: d.repo } : {}),

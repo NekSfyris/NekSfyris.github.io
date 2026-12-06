@@ -26,7 +26,7 @@ const jsonld = [
     name: site.name,
     jobTitle: 'Robotics and Autonomy Consultant',
     url: `${site.url}/`,
-    image: `${site.url}/og.png`,
+    image: `${site.url}/og-card.png`,
     description: site.description,
     knowsAbout: ['Robotics', 'Sensor fusion', 'State estimation', 'Kalman filtering', 'GNSS-denied navigation', 'Visual SLAM', 'Visual odometry', 'Perception', 'Motion planning', 'Path planning', 'Robot control', 'ROS', 'ROS 2', 'Gazebo', 'Isaac Sim', 'Autonomous drones', 'Unmanned ground vehicles', 'Agricultural robotics', 'Defence robotics', 'Nuclear robotics'],
     sameAs: [site.github, site.linkedin].filter(Boolean),
@@ -50,7 +50,7 @@ const jsonld = [
   },
 ];
 ---
-<Base title={`${site.name}, Robotics & Autonomy | SLAM, ROS2`} description={site.description} jsonld={jsonld}>
+<Base title={`${site.name}, Robotics | SLAM, GNSS-denied Navigation, ROS2`} description={site.description} jsonld={jsonld}>
   <section class="hero">
     <div class="container hero__grid">
       <div class="hero__text">

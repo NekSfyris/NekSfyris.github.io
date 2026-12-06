@@ -15,11 +15,10 @@ export const site = {
   // GoatCounter site code for visitor statistics, e.g. 'neksfyris' from neksfyris.goatcounter.com.
   // It uses no cookies, so no cookie banner is needed. Leave empty to turn statistics off.
   goatcounter: 'neksfyris',
-  // Ownership codes from Google Search Console and Bing Webmaster Tools, the "content" value of their
-  // HTML tag verification method. They let you see which searches show your site. Leave empty until you have them.
+  // Ownership code from Google Search Console, the "content" value of its HTML tag verification method.
+  // Bing imports the site from Search Console, so it needs no code of its own.
   googleVerification: 'SUT3kmxGJZ1OieE1-bfZlVdHbBc4RLrbaxIYGx2nS3Q',
-  // bingVerification: '', // not needed cause it takes from googleVerification
   web3formsKey: '5bcc5eb7-a8ea-499c-be06-a21d8bd2ed6c',
   description:
-    'Robotics Engineer for hire. Sensor fusion, GNSS-denied localization, visual SLAM, perception and motion planning for drones and ground robots.',
+    'Robotics expertise across Defence, Nuclear, and Agriculture. Development in GNSS-denied navigation, SLAM, perception and planning, from simulation to real robots.',
 };
