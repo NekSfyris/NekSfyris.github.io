@@ -22,12 +22,39 @@ The system couples two methods that fail in different ways.
 - **DSO, a direct method**, uses every pixel with a usable gradient. It tracks well in low texture and under fast motion, but it drifts and cannot close loops.
 - **ORB-SLAM2, a feature-based method**, builds a consistent map and closes loops, but it loses track more easily.
 
-DSO tracks every frame and initialises the system. When it marginalizes a keyframe, it hands the pose and points to ORB-SLAM2, which refines them with bundle adjustment, maintains the map and closes loops.
+DSO tracks every frame and initializes the system. When it marginalizes a keyframe, it hands the pose and points to ORB-SLAM2, which refines them with bundle adjustment, maintains the map and closes loops.
 
-<figure class="media-wide">
-  <img src="/media/hybrid-visual-slam/system-overview.webp" alt="System diagram. DSO handles tracking and initialisation and passes marginalized keyframes to ORB-SLAM2, which handles local mapping, loop closing and relocalization" width="1378" height="619" loading="lazy">
-  <figcaption>DSO tracks and initialises. ORB-SLAM2 maps, closes loops and relocalizes.</figcaption>
-</figure>
+### The direct front end
+
+DSO estimates poses and inverse depths by minimizing a photometric error directly on image intensities. A point $\mathbf{p}$ hosted in frame $i$ with inverse depth $d_{\mathbf{p}}$ is projected into frame $j$ by $\mathbf{p}' = \Pi_c\!\left(\mathbf{R}\,\Pi_c^{-1}(\mathbf{p},\ d_{\mathbf{p}}) + \mathbf{t}\right)$, and its error is summed over a small pattern $\mathcal{N}_{\mathbf{p}}$ of 8 pixels around it.
+
+$$
+E_{\mathbf{p}j} = \sum_{\mathbf{q}\,\in\,\mathcal{N}_{\mathbf{p}}} w_{\mathbf{q}} \left\lVert \left(I_j[\mathbf{q}'] - b_j\right) - \frac{t_j\,e^{a_j}}{t_i\,e^{a_i}}\left(I_i[\mathbf{q}] - b_i\right) \right\rVert_{\gamma}
+$$
+
+The exposure times $t_i,\ t_j$ and the affine brightness terms $a,\ b$ absorb lighting changes between frames, $\lVert\cdot\rVert_{\gamma}$ is the Huber norm, and the weight $w_{\mathbf{q}}$ lowers the influence of pixels with high gradient. The total energy over a sliding window of keyframes is minimized with Gauss-Newton, and old keyframes are marginalized with the Schur complement so their information is kept without keeping their variables.
+
+This is why the photometric calibration below matters. The model compares raw intensities, so the camera's response and vignetting have to be removed first, and the exposure time has to be known for every frame.
+
+### The feature-based back end
+
+ORB-SLAM2 re-observes the same keyframes with ORB features and refines poses $\mathbf{T}_k$ and map points $\mathbf{X}_j$ with bundle adjustment, a robust least-squares fit of reprojection errors.
+
+$$
+\min_{\{\mathbf{T}_k\},\,\{\mathbf{X}_j\}} \ \sum_{k,\,j} \rho\!\left( \left\lVert \mathbf{x}_{kj} - \pi\!\left(\mathbf{T}_k\,\mathbf{X}_j\right) \right\rVert^2_{\boldsymbol{\Sigma}_{kj}^{-1}} \right)
+$$
+
+With one camera, scale is unobservable and drifts along the trajectory. Loop closures are therefore solved as similarity transforms, which correct rotation, translation and scale together.
+
+$$
+\mathbf{S} = \begin{bmatrix} s\,\mathbf{R} & \mathbf{t} \\ \mathbf{0}^{\top} & 1 \end{bmatrix} \in \mathrm{Sim}(3)
+$$
+
+The correction is spread over the whole trajectory with a pose graph optimization, followed by a global bundle adjustment.
+
+### Why couple them this way
+
+DSO's dense photometric tracking is the part that survives a walking robot's camera shake and the low-texture walls of corridors. ORB-SLAM2's descriptors are the part that can recognize a place again from a different viewpoint. Passing marginalized keyframes from one to the other gives each method the job it does best.
 
 ## Hardware integration
 
@@ -41,6 +68,17 @@ The original system only read recorded datasets. Running it on NAO took three pi
   <img src="/media/hybrid-visual-slam/photometric-calibration.webp" alt="Estimated inverse response curve of the NAO camera, and its vignette map" width="864" height="360" loading="lazy">
   <figcaption>Photometric calibration of the NAO camera. The estimated response curve on the left, the vignette on the right.</figcaption>
 </figure>
+
+
+The photometric model DSO relies on describes each observed intensity as the scene irradiance $B$, attenuated by the lens vignette $V$, scaled by the exposure time $t$ and passed through the camera's nonlinear response $G$.
+
+$$
+I(\mathbf{x}) = G\big(t\,V(\mathbf{x})\,B(\mathbf{x})\big)
+\qquad \Longrightarrow \qquad
+I'(\mathbf{x}) = t\,B(\mathbf{x}) = \frac{G^{-1}\big(I(\mathbf{x})\big)}{V(\mathbf{x})}
+$$
+
+With $G$ and $V$ estimated from the exposure sweep, every frame is corrected to $I'$ before tracking, and the recorded exposure times enter the energy above. The geometric calibration gave focal lengths of $555.9$ and $557.9$ pixels at $640 \times 480$.
 
 ## Results
 

@@ -230,7 +230,6 @@
 .prose strong { font-weight: 500; color: var(--color-ink); }
 /* Maths in articles. Wide equations scroll on small screens instead of overflowing the page */
 .prose .katex-display { margin: var(--space-sm) 0; padding-block: var(--space-xs); overflow-x: auto; overflow-y: hidden; }
-.prose .katex svg { display: inline; }
 .prose h3 { margin-top: var(--space-lg); }
 .prose code { font-family: var(--font-outlier); font-size: 0.9em; background: var(--color-paper-3); padding: 0 var(--space-2xs); border-radius: 3px; }
 .prose figure { margin: var(--space-lg) 0; display: grid; gap: var(--space-md); }

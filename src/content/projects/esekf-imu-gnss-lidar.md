@@ -85,12 +85,6 @@ Each sensor gets its own variance $\sigma_s^2$ in $\mathbf{R}_s$, and that is th
 2. **Miscalibration.** The lidar-to-IMU rotation is wrong. Raising the lidar variance from 1 to 100 makes the filter trust the corrupted lidar less, and lowering the gyroscope noise from 0.25 to 0.001 makes it trust the orientation it propagates more.
 3. **Sensor dropout.** GNSS and lidar disappear together. With no updates, $\mathbf{P}$ grows at every step through $\mathbf{L}\mathbf{Q}\mathbf{L}^{\top}$, and velocity error integrates into position, so the bounds widen faster than linearly. This is the honest behaviour a planner needs to see.
 
-### Limits and what a production version adds
-
-- **IMU biases.** Accelerometer and gyroscope biases are not in the state. A production filter adds them, giving a 15-state error vector, since uncorrected bias is the main driver of drift during an outage.
-- **Outlier gating.** A Mahalanobis distance test on each innovation, $\mathbf{r}^{\top}\mathbf{S}^{-1}\mathbf{r} < \chi^2_{3,\alpha}$, would reject a bad lidar fix automatically instead of relying on a hand-tuned variance.
-- **Numerical safety.** The Joseph form of the covariance update, $(\mathbf{I}-\mathbf{K}\mathbf{H})\check{\mathbf{P}}(\mathbf{I}-\mathbf{K}\mathbf{H})^{\top} + \mathbf{K}\mathbf{R}\mathbf{K}^{\top}$, keeps $\mathbf{P}$ symmetric and positive definite over long runs.
-
 ## Results
 
 <figure class="media-pair">
@@ -106,6 +100,12 @@ Each sensor gets its own variance $\sigma_s^2$ in $\mathbf{R}_s$, and that is th
 </figure>
 
 I re-ran the dropout case from the repository to get figures for this page. Before the outage, the 3D position error is 0.33 m RMS. GNSS is then lost for 7.0 s and lidar for 5.6 s. On the IMU alone, the error grows to 2.12 m by the end of the ground-truth record.
+
+## Limits and next steps
+
+- **IMU biases.** Accelerometer and gyroscope biases are not in the state. A production filter adds them, giving a 15-state error vector, since uncorrected bias is the main driver of drift during an outage.
+- **Outlier gating.** A Mahalanobis distance test on each innovation, $\mathbf{r}^{\top}\mathbf{S}^{-1}\mathbf{r} < \chi^2_{3,\alpha}$, would reject a bad lidar fix automatically instead of relying on a hand-tuned variance.
+- **Numerical safety.** The Joseph form of the covariance update, $(\mathbf{I}-\mathbf{K}\mathbf{H})\check{\mathbf{P}}(\mathbf{I}-\mathbf{K}\mathbf{H})^{\top} + \mathbf{K}\mathbf{R}\mathbf{K}^{\top}$, keeps $\mathbf{P}$ symmetric and positive definite over long runs.
 
 ## Applications
 
