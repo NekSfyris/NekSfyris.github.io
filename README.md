@@ -4,15 +4,9 @@ The portfolio site of Nektarios Sfyris, built with [Astro](https://astro.build) 
 
 ## One-time setup
 
-1. Copy every file in this folder into your `NekSfyris.github.io` repository (keep `.github/`, it is hidden on some systems), then commit and push.
-2. In the repository, go to **Settings > Pages > Build and deployment > Source** and choose **GitHub Actions**.
-3. The **Actions** tab shows the build. About a minute later the site is live at https://neksfyris.github.io
+1. In the repository, go to **Settings > Pages > Build and deployment > Source** and choose **GitHub Actions**.
+2. The **Actions** tab shows the build. About a minute later the site is live at https://neksfyris.github.io
 
-## Things to fill in
-
-Open `src/site.config.ts` and add:
-- `email`: your public contact email. Until it is set, the contact section shows a dashed blank and the buttons scroll to it.
-- `linkedin`: your LinkedIn URL (optional).
 
 ## Adding or editing a project article
 
@@ -22,7 +16,7 @@ Each project is one Markdown file in `src/content/projects/`. To add one:
 3. Put images and videos in `public/media/<project-name>/` and reference them as `/media/<project-name>/file.webp`.
 4. Commit and push: the site rebuilds by itself.
 
-Tips: keep videos short MP4s under about 5 MB each, and images as WebP or JPG around 1600 px wide.
+Tips: keep videos short MP4s under about 5MB each, and images as WebP or JPG around 1600 px wide.
 
 ## Working on it locally (optional)
 
