@@ -1,6 +1,6 @@
 ---
 title: "Drivable space, lanes and distance to cars from one camera"
-summary: "Semantic segmentation and depth turned into a 3D ground plane, lane boundaries and the distance to vehicles ahead."
+summary: "Semantic segmentation and depth from one camera turned into a 3D ground plane with RANSAC, lane boundaries with Hough lines and the distance to cars ahead."
 area: "Perception"
 stack: ["Python", "OpenCV", "NumPy", "RANSAC"]
 credits: "Built on the dataset and starter framework of the University of Toronto Self-Driving Cars Specialization."

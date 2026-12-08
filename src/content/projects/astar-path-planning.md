@@ -1,6 +1,6 @@
 ---
 title: "Interactive A* path planning in C++"
-summary: "A small C++ and SDL2 tool for drawing obstacles and watching A* search for the shortest path, step by step."
+summary: "An interactive C++ and SDL2 tool for drawing obstacles and watching A* search an 8-connected grid for the shortest path, step by step, with an octile heuristic."
 area: "Path planning"
 stack: ["C++", "CMake", "SDL2"]
 repo: "https://github.com/NekSfyris/astar_path_planning"

@@ -1,6 +1,6 @@
 ---
 title: "An autonomous weeding robot in Gazebo"
-summary: "A Thorvald field robot that drives the crop rows, finds weeds by colour in each crop and sprays each one."
+summary: "A Thorvald field robot in ROS and Gazebo that drives crop rows with AMCL and DWA, finds weeds by colour in each crop, locates them on the map and sprays them."
 area: "Agricultural robotics"
 stack: ["ROS Melodic", "Python", "OpenCV", "AMCL", "move_base", "Gazebo"]
 repo: "https://github.com/NekSfyris/weeding_bot"

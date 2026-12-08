@@ -1,6 +1,6 @@
 ---
 title: "Wheel odometry and lidar landmarks fused with an EKF"
-summary: "A mobile robot’s 2D pose estimated from wheel odometry and lidar range and bearing to known landmarks."
+summary: "A mobile robot's 2D pose estimated with an extended Kalman filter, fusing wheel odometry with lidar range and bearing to known landmarks, tuned on ground truth."
 area: "Localization"
 stack: ["Python", "NumPy", "Extended Kalman filter"]
 credits: "Built on the dataset and starter framework of the University of Toronto Self-Driving Cars Specialization."

@@ -1,6 +1,6 @@
 ---
 title: "Camera trajectory from monocular visual odometry"
-summary: "Feature-based visual odometry that recovers a car’s path from its camera images alone."
+summary: "Feature-based visual odometry that recovers a car's path from its camera images alone, with SURF features, the essential matrix and RANSAC outlier rejection."
 area: "Visual odometry"
 stack: ["Python", "OpenCV", "SURF", "Essential matrix", "RANSAC"]
 credits: "Built on the dataset and starter framework of the University of Toronto Self-Driving Cars Specialization."

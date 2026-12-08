@@ -14,7 +14,8 @@ const { Content } = await render(entry);
 const d = entry.data;
 const url = `${site.url}/projects/${entry.id}/`;
 const contactHref = '/#contact';
-const ogImage = d.cover && d.coverKind === 'image' ? d.cover : '/og-card.png';
+// LinkedIn and some other sites cannot show WebP previews, so only JPEG or PNG covers are used
+const ogImage = d.cover && d.coverKind === 'image' && /\.(jpe?g|png)$/i.test(d.cover) ? d.cover : '/og-share.jpg';
 
 const jsonld = [
   {
@@ -27,7 +28,7 @@ const jsonld = [
     datePublished: d.published.toISOString(),
     dateModified: d.published.toISOString(),
     author: { '@type': 'Person', '@id': `${site.url}/#person`, name: site.name, url: `${site.url}/` },
-    image: new URL(d.cover || '/og-card.png', site.url).href,
+    image: new URL(d.cover || '/og-share.jpg', site.url).href,
     keywords: [d.area, ...d.stack].join(', '),
     about: d.area,
     ...(d.repo ? { isBasedOn: d.repo } : {}),
@@ -43,7 +44,7 @@ const jsonld = [
   },
 ];
 ---
-<Base title={`${d.title} | ${site.name}`} description={d.summary} type="article" image={ogImage} jsonld={jsonld} published={d.published}>
+<Base title={`${d.title} | ${site.name}`.length <= 65 ? `${d.title} | ${site.name}` : d.title} description={d.summary} type="article" image={ogImage} jsonld={jsonld} published={d.published}>
   <article class="article">
     <header class="container article__head">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/#work">Work</a> / <span aria-current="page">{d.area}</span></nav>

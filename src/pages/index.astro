@@ -26,7 +26,7 @@ const jsonld = [
     name: site.name,
     jobTitle: 'Robotics and Autonomy Consultant',
     url: `${site.url}/`,
-    image: `${site.url}/og-card.png`,
+    image: `${site.url}/og-share.jpg`,
     description: site.description,
     knowsAbout: ['Robotics', 'Sensor fusion', 'State estimation', 'Kalman filtering', 'GNSS-denied navigation', 'Visual SLAM', 'Visual odometry', 'Perception', 'Motion planning', 'Path planning', 'Robot control', 'ROS', 'ROS 2', 'Gazebo', 'Isaac Sim', 'Autonomous drones', 'Unmanned ground vehicles', 'Agricultural robotics', 'Defence robotics', 'Nuclear robotics'],
     sameAs: [site.github, site.linkedin].filter(Boolean),
@@ -37,7 +37,15 @@ const jsonld = [
     name: `${site.name}, robotics engineering`,
     url: `${site.url}/`,
     founder: { '@id': `${site.url}/#person` },
-    areaServed: 'Worldwide',
+    // The regions named on the page, so search engines can match searches that include a place
+    areaServed: [
+      { '@type': 'Place', name: 'Europe' },
+      { '@type': 'Country', name: 'Greece' },
+      { '@type': 'Country', name: 'United Kingdom' },
+      { '@type': 'Country', name: 'United Arab Emirates' },
+      { '@type': 'Country', name: 'Saudi Arabia' },
+      { '@type': 'Place', name: 'Gulf Cooperation Council countries' },
+    ],
     description: site.description,
     serviceType: services.map((s) => s.title),
   },
@@ -152,6 +160,7 @@ const jsonld = [
         <p class="lead">For drones, ground vehicles and field robots, on contract or per project.</p>
         <dl class="services__facts">
           <div><dt>Works in</dt><dd>C++, Python, ROS/ROS2, Gazebo, Isaac Sim, Docker</dd></div>
+          <div><dt>Clients in</dt><dd>Europe, the UK and the Gulf, including Greece, the UAE and Saudi Arabia. Remote or on site.</dd></div>
         </dl>
       </div>
       <ul class="rows" role="list">

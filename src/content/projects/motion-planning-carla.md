@@ -1,6 +1,6 @@
 ---
 title: "Behaviour and motion planning for a self-driving car in CARLA"
-summary: "A full planning stack that follows lanes, stops at stop signs, follows a lead car and avoids parked vehicles."
+summary: "A full planning stack in CARLA that follows lanes, stops at stop signs, follows a lead car and avoids parked vehicles, from spiral paths to Stanley control."
 area: "Motion planning"
 stack: ["Python", "CARLA", "SciPy optimization", "PID / Stanley control"]
 credits: "Built on the dataset and starter framework of the University of Toronto Self-Driving Cars Specialization."
